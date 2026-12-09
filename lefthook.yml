@@ -1,0 +1,14 @@
+# https://lefthook.dev/configuration/
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit "{1}"
+
+pre-commit:
+  commands:
+    prettier:
+      glob: '*.{astro,css,js,mjs,ts,json,md,yml,yaml}'
+      exclude:
+        - CLAUDE.md # symlink to AGENTS.md, Prettier refuses symlinks
+      run: pnpm exec prettier --write {staged_files}
+      stage_fixed: true
