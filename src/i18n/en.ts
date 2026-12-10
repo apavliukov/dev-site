@@ -1,0 +1,130 @@
+/**
+ * Every user-facing string lives here, so a second language means a second
+ * file, not a hunt through components.
+ *
+ * All copy here is approved.
+ */
+export const ui = {
+    meta: {
+        title: 'Aleksandr Pavliukov — Senior Backend Engineer',
+        description:
+            'Senior Backend Engineer. Backend systems, automation and AI features: lead generation, marketing integrations, LLM features in production.',
+    },
+    hero: {
+        photoAlt: 'Aleksandr Pavliukov',
+        // Rendered with ' | ' between items; a line only breaks between items (except under 360 px).
+        eyebrow: ['Senior Backend Engineer', 'Laravel', 'Automation', 'AI'],
+        location: ['Serbia, CET', 'Remote'],
+        lead: 'I build lead-generation systems, CRM and marketing integrations, and AI features in production, from vacancy setup to candidate evaluation. Ten years of PHP, seven of them on Laravel.',
+    },
+    services: {
+        title: 'What I do',
+        items: [
+            {
+                title: 'Backend & Laravel products',
+                text: 'Laravel applications from schema to production: multi-tenant SaaS, REST APIs, queued jobs, Filament admin panels, and data migration off legacy systems.',
+            },
+            {
+                title: 'Marketing & integrations',
+                text: 'Lead flows from landing page to sales team: intake, validation, deduplication and delivery to the CRM, ad platforms’ conversion APIs and email, with retries when a service fails.',
+            },
+            {
+                title: 'Automation & AI features',
+                text: 'LLM features in production: vacancy setup, candidate evaluation, review drafts, AI-assisted configuration. n8n for the workflows around them.',
+            },
+        ],
+    },
+    work: {
+        title: 'Selected work',
+        readCase: 'Read the case',
+        // Shown on a card whose project has an `offer`.
+        offer: 'Also available as a Fiverr package',
+    },
+    stack: {
+        title: 'Stack',
+        // From the CV skills section, without soft skills.
+        groups: [
+            { title: 'Core', items: ['PHP 8', 'Laravel', 'REST APIs', 'Multi-tenancy'] },
+            {
+                title: 'Data & infra',
+                items: [
+                    'PostgreSQL',
+                    'MySQL',
+                    'MariaDB',
+                    'Redis',
+                    'RabbitMQ',
+                    'Docker',
+                    'Linux',
+                    'Nginx',
+                ],
+            },
+            {
+                title: 'Frontend',
+                items: [
+                    'Livewire',
+                    'Alpine.js',
+                    'Tailwind CSS',
+                    'Vue',
+                    'Nuxt',
+                    'TypeScript',
+                    'Vite',
+                ],
+            },
+            {
+                title: 'Integrations',
+                items: [
+                    'Stripe',
+                    'Twilio',
+                    'Meta Marketing & Conversions API',
+                    'TikTok Events API',
+                    'SendGrid',
+                    'Pipedrive',
+                    'HubSpot',
+                    'Telegram Bot API',
+                    'Shopify apps',
+                ],
+            },
+            {
+                title: 'AI & automation',
+                items: [
+                    'OpenAI API',
+                    'Anthropic API',
+                    'Laravel AI SDK',
+                    'TypeSafe Jev',
+                    'n8n',
+                    'Make',
+                ],
+            },
+            {
+                title: 'Quality',
+                items: ['PHPUnit', 'PHPStan', 'Pint', 'GitHub Actions', 'Sentry'],
+            },
+        ],
+    },
+    contact: {
+        title: 'Contact',
+        email: 'Email',
+        linkedin: 'LinkedIn',
+        github: 'GitHub',
+        fiverr: 'Fiverr',
+        newTab: 'opens in a new tab',
+    },
+    project: {
+        back: 'All work',
+        role: 'Role',
+        period: 'Period',
+        stack: 'Stack',
+        links: 'Links',
+        zoom: 'Show the image in full size',
+        close: 'Close',
+        // The block at the end of a case with an `offer`. Package details and prices
+        // stay on Fiverr, so this text does not need updating when they change.
+        offer: {
+            title: 'Want the same for your forms?',
+            text: 'I set this pipeline up on your own n8n and connect it to your CRM. It is available on Fiverr as three packages, from a single form-to-CRM flow to the full pipeline.',
+            order: 'See the packages on Fiverr',
+            or: 'or',
+            email: 'email me',
+        },
+    },
+} as const;

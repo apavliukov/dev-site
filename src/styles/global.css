@@ -1,3 +1,64 @@
 @import 'tailwindcss';
 
 @plugin '@tailwindcss/typography';
+
+/* Fonts come from the Astro Fonts API (astro.config.mjs, <Font /> in BaseLayout). */
+@theme inline {
+    --font-sans: var(--font-inter);
+    --font-mono: var(--font-jetbrains-mono);
+}
+
+/*
+ * Semantic colours. Components use these (bg-canvas, bg-surface, text-muted, border-line,
+ * text-accent), never raw palette colours, so the dark scheme is one override below.
+ */
+@theme {
+    --color-canvas: var(--color-white);
+    /* Background behind images and diagrams. */
+    --color-surface: var(--color-zinc-50);
+    --color-ink: var(--color-zinc-900);
+    --color-muted: var(--color-zinc-600);
+    --color-line: var(--color-zinc-200);
+    --color-accent: var(--color-teal-700);
+}
+
+@layer base {
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --color-canvas: var(--color-zinc-950);
+            --color-surface: var(--color-zinc-900);
+            --color-ink: var(--color-zinc-100);
+            --color-muted: var(--color-zinc-400);
+            --color-line: var(--color-zinc-800);
+            --color-accent: var(--color-teal-400);
+        }
+    }
+
+    html {
+        @apply bg-canvas text-ink antialiased;
+        scroll-padding-top: 1.5rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
+    /* A faint underline that takes the accent colour on hover. */
+    a {
+        @apply text-accent underline decoration-accent/35 decoration-1 underline-offset-4 transition-colors;
+    }
+
+    a:hover {
+        @apply decoration-accent;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-accent;
+    }
+
+    ::selection {
+        @apply bg-accent text-canvas;
+    }
+}
