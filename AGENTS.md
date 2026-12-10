@@ -7,7 +7,7 @@ Personal site of Aleksandr Pavliukov, Senior Backend Engineer. One-page portfoli
 - Astro (latest), static output only, no SSR adapter.
 - Deploy: Cloudflare Pages from GitHub, build `pnpm build`, output `dist`. Domain pavliukov.com (registered at Cloudflare). The Pages build image (v3) ships pnpm 10 by default; its docs list only `PNPM_VERSION` as a way to change it (no `packageManager` support documented, `pnpm-lock.yaml` version detection explicitly unsupported): set the `PNPM_VERSION` environment variable in the Pages project settings to the version pinned in `packageManager`, and update both together. Node comes from `.node-version`. See https://developers.cloudflare.com/pages/configuration/build-image/.
 - Styling: Tailwind v4 via `@tailwindcss/vite` (config lives in `src/styles/global.css`, no JS config), `@tailwindcss/typography` for case study prose. Ship zero or near-zero client JS. No UI framework (React/Vue) unless a component truly needs it.
-- Case studies live in a content collection `src/content/projects/*.md` (schema: title, summary, stack[], role, period, order, links?). Index page lists them sorted by `order`; `projects/[slug].astro` renders each.
+- Case studies live in a content collection `src/content/projects/*.md` (schema: title, summary, stack[], role, period, order, cover, coverDark?, coverAlt, screenshot?, links?, offer?). Index page lists them sorted by `order`; `projects/[slug].astro` renders each.
 - Language: English only for now. Keep i18n-ready (no hardcoded strings scattered across components) but do not build i18n.
 - Target: Lighthouse 95+ on all four scores, valid semantic HTML, works without JS, good on mobile.
 - SEO basics: per-page title/description, Open Graph image, `sitemap` integration, `robots.txt`, canonical URLs.
@@ -19,25 +19,37 @@ Clean, technical, calm. Lots of whitespace, one accent colour, good typography (
 
 ## Page structure (index)
 
-1. **Hero**: name, one-line positioning, two buttons: "Get in touch" and "Download CV" (`/cv.pdf`).
-   Positioning draft: "Senior Backend Engineer. I build lead-generation systems, marketing integrations and AI features on Laravel."
-2. **What I do**: three short blocks: Backend & Laravel products; Marketing tooling & integrations (lead flows, CRM, Conversions API); Automation & AI features (LLM features in production code, n8n).
-3. **Selected work**: 4–5 case cards from the collection (title, one-line outcome, stack tags).
-4. **Experience**: compact timeline of my two current roles. One line each.
-5. **Stack**: plain grouped list, no ratings.
-6. **Contact**: email, LinkedIn, GitHub (github.com/apavliukov), based in Serbia, remote, EU time zone.
+No site header, nav or footer: the index is one page, in-page anchors add nothing, and Contact closes the page. The photo stands in for a logo (hero and favicon). Case pages link back to `/#work`; under the summary they show role and period as two plain lines, the cover opens in a lightbox, and there is no "next case" link.
+
+1. **Hero**: photo, name, positioning line, contact icons (email, LinkedIn, GitHub, Fiverr) under them with the location beside them as plain text, no icon ("Serbia, CET | Remote": an icon there would look like a fifth link), then one lead paragraph. No buttons: no "Get in touch", no CV download.
+   Positioning: not Laravel only: backend, automation and AI development.
+2. **What I do**: three short blocks: Backend & Laravel products; Marketing & integrations (lead flows, CRM, Conversions API); Automation & AI features (LLM features in production code, n8n).
+3. **Selected work**: 5 case cards from the collection (cover, title, one-line outcome, stack tags). The first spans the full width with its cover beside the text; the rest go two per row.
+4. **Stack**: plain grouped list, no ratings. Values come from my CV.
+5. **Contact**: email, LinkedIn, GitHub (github.com/apavliukov), Fiverr (fiverr.com/alexpavliukov). No lead line and no location: the location is in the hero.
+
+No experience timeline: LinkedIn covers it.
+
+## Sources of facts
+
+- My CV, `Aleksandr_Pavliukov_CV.pdf` in the repo root, is the source of facts for copy and the stack list. Read it, never commit or publish it (it is git-ignored), never copy its personal details beyond the contact data already on the site.
+- `20221009_sq.jpg` in the root is the original photo (git-ignored); `src/assets/avatar.jpg` is the crop used on the site.
 
 ## Case study format
 
-Each case: Context → Problem → What I did → Result → Stack. 300–500 words. Facts only, no invented metrics. End clients stay anonymous unless I say otherwise. No proprietary code or real screenshots: use diagrams (simple SVG or Mermaid rendered at build time) instead.
+Each case: Context → Problem → What I did → Result → Stack. 300–500 words. Facts only, no invented metrics. End clients stay anonymous unless I say otherwise, and the companies I worked for or through are not named anywhere on the site (my CV names them), and neither are their products: describe them by what they do (a hiring platform, a review service). A case is a showcase of what I built, not an audit: do not list weaknesses or missing parts of the code.
 
-Planned cases (content I will provide/approve, start with placeholders):
+Every case has a cover (`cover` in the frontmatter), shown on its card and at the top of its page. No proprietary code or real screenshots of client work: client cases use a diagram in `src/assets/diagrams/` (hand-written SVG, 640×360, the site's colours, its own `prefers-color-scheme` styles). A real screenshot of my own public project goes in `screenshot` (light and dark), shown after the text with a caption; covers stay diagrams so the cards look like one set.
 
-1. **Lead-generation platform** (client work, 2024–present): central order intake for telecom-reseller landing pages: REST intake, duplicate rules, delivery to Pipedrive, Meta Conversions API, SendGrid; queued jobs with retries, Filament admin with ad analytics. Built solo, live since Aug 2024, ~40k orders processed. Strongest case, put it first.
-2. **AI features in SaaS products** (employer, 2025–2026): a hiring platform (AI vacancy setup, candidate evaluation where the decision stays with a human) and a review service; shared `laravel-ai-core` package on the Laravel AI SDK; model comparison per request type.
-3. **AI config modes for a Shopify bundle app** (2026): one data schema, three ways to configure it: form, wizard, AI chat, switchable without losing progress. Approach reused later in the hiring platform.
-4. **Legacy CRM → Laravel migration** (employer, 2024): analysed a 73-table framework-less PHP system, designed the new schema, wrote a generic migration/sync package (RabbitMQ events, per-entity mappings). Be honest that the project was paused for budget reasons; the case is about the approach.
-5. **n8n lead pipeline demo** (own project, 2026): public repo github.com/apavliukov/n8n-lead-gen-demo. Link to it.
+A case with a ready-made package for sale sets `offer` to its Fiverr gig: the card gets a short note and the case page a quiet block at the end. Never copy package contents or prices to the site: they change on Fiverr.
+
+Cases, in display order (`order`):
+
+1. **Lead-generation platform** (client work, 2024–present): central order intake for telecom-reseller landing pages: REST intake, duplicate rules, delivery to Pipedrive, Meta Conversions API, TikTok Events API, SendGrid; queued jobs with retries, Filament admin with ad analytics. Built solo, live since Aug 2024, ~40k orders processed. Strongest case, put it first.
+2. **n8n lead pipeline** (own project, 2026): a port of the lead platform to n8n; public repo github.com/apavliukov/n8n-lead-gen-demo, link to it. Sold as a Fiverr gig (`offer`).
+3. **AI features in SaaS products** (employer, 2025–2026): a hiring platform (AI vacancy setup, candidate evaluation where the decision stays with a human) and a review service; shared `laravel-ai-core` package on the Laravel AI SDK; model comparison per request type.
+4. **AI config modes for a Shopify bundle app** (2026, client project): one data schema, three ways to configure it: form, wizard, AI chat, switchable without losing progress. I proposed the wizard first to fix the schema; the client wanted the chat. All three modes work end to end on the Anthropic API (Claude Opus). Do not claim a rollout to stores.
+5. **Legacy CRM → Laravel migration** (employer, 2024–2025): the employer's own internal CRM (projects, tasks, invoices), a framework-less PHP 7.3 core with 73 tables. I designed the new schema and wrote the Laravel-side Composer package for migration and two-way sync (RabbitMQ, per-entity mappings, pivot tables, translations, files, old↔new ID map); a colleague wrote the module inside the old core, single sign-on and the infrastructure. 17 tables synced when the project stopped for budget reasons. Put the weight on the package and its architecture.
 
 ## Local development
 
