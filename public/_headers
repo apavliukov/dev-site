@@ -1,4 +1,4 @@
-# Cloudflare Pages: files under /_astro/ have a content hash in their name, so they never
+# Cloudflare (Workers static assets): files under /_astro/ have a content hash in their name, so they never
 # change. Without this they are revalidated on every page view, and headings flash in the
 # fallback font while the font files are checked again.
 /_astro/*

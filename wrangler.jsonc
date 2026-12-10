@@ -1,0 +1,12 @@
+// Cloudflare Workers with static assets: no server code, the Worker serves dist/ as built.
+// https://developers.cloudflare.com/workers/static-assets/
+{
+    "$schema": "https://unpkg.com/wrangler/config-schema.json",
+    "name": "dev-site",
+    "compatibility_date": "2026-12-10",
+    "assets": {
+        "directory": "./dist",
+        // Unknown paths get dist/404.html with a 404 status.
+        "not_found_handling": "404-page",
+    },
+}
