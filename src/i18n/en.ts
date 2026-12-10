@@ -45,7 +45,7 @@ export const ui = {
         title: 'Stack',
         // From the CV skills section, without soft skills.
         groups: [
-            { title: 'Core', items: ['PHP 8', 'Laravel', 'REST APIs', 'Multi-tenancy'] },
+            { title: 'Core', items: ['PHP', 'Laravel', 'REST APIs', 'Multi-tenancy'] },
             {
                 title: 'Data & infra',
                 items: [

@@ -3,7 +3,7 @@ title: AI features in SaaS products
 summary: LLM features in a hiring platform and a review service, on a shared AI layer that picks a model per task and records the cost of every call.
 stack:
     - Laravel
-    - PHP 8.4
+    - PHP
     - Laravel AI SDK
     - OpenAI API
     - TypeSafe Jev

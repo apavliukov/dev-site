@@ -3,7 +3,7 @@ title: Lead-generation platform
 summary: One intake for many landing-page domains, with every delivery recorded and retried. Live since August 2024, about 40,000 orders processed.
 stack:
     - Laravel
-    - PHP 8
+    - PHP
     - MariaDB
     - Redis
     - Horizon

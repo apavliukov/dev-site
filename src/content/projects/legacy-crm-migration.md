@@ -1,9 +1,9 @@
 ---
 title: Legacy CRM → Laravel migration
-summary: A Composer package that maps a 73-table PHP 7 CRM onto a new Laravel schema and keeps both in sync, so the company could move over one part at a time.
+summary: A Composer package that maps a 73-table PHP 7.3 CRM onto a new Laravel schema and keeps both in sync, so the company could move over one part at a time.
 stack:
     - Laravel
-    - PHP 8.2
+    - PHP 8.4
     - RabbitMQ
     - MySQL
     - stancl/tenancy
