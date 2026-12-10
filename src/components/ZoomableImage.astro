@@ -1,0 +1,100 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+import Cover from './Cover.astro';
+import { ui } from '../i18n/en';
+import CloseIcon from '../icons/x.svg';
+import ZoomIcon from '../icons/zoom-in.svg';
+
+interface Props {
+    /** Unique per page: it ties the image to its lightbox. */
+    id: string;
+    src: ImageMetadata;
+    dark?: ImageMetadata;
+    alt: string;
+    caption?: string;
+    loading?: 'eager' | 'lazy';
+}
+
+const { id, src, dark, alt, caption, loading = 'lazy' } = Astro.props;
+const isSvg = src.format === 'svg';
+
+// Full-size versions for the lightbox. Without JS the link opens the light one.
+const full = isSvg ? await getImage({ src }) : await getImage({ src, format: 'webp' });
+const fullDark = dark && !isSvg ? await getImage({ src: dark, format: 'webp' }) : undefined;
+---
+
+<figure class="mt-10">
+    <a
+        href={full.src}
+        data-lightbox={id}
+        aria-label={ui.project.zoom}
+        class="group relative block cursor-zoom-in overflow-hidden rounded-lg border border-line bg-surface"
+    >
+        <div class="aspect-video w-full">
+            <Cover
+                src={src}
+                dark={dark}
+                alt={alt}
+                width={720}
+                loading={loading}
+                class:list={['size-full', isSvg ? 'object-contain p-4 sm:p-6' : 'object-cover']}
+            />
+        </div>
+        <span
+            aria-hidden="true"
+            class="absolute top-3 right-3 grid size-9 place-items-center rounded-md border border-line bg-canvas text-ink transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:hover)]:opacity-0"
+        >
+            <ZoomIcon width={20} height={20} />
+        </span>
+    </a>
+    {caption && <figcaption class="mt-2 text-sm text-muted">{caption}</figcaption>}
+</figure>
+
+<dialog
+    id={id}
+    aria-label={alt}
+    class="m-auto max-h-none max-w-none overflow-visible bg-transparent p-0 backdrop:bg-zinc-950/85"
+>
+    <button
+        type="button"
+        aria-label={ui.project.close}
+        class="fixed top-4 right-4 grid size-10 cursor-pointer place-items-center rounded-md bg-canvas text-ink"
+    >
+        <CloseIcon width={22} height={22} aria-hidden="true" />
+    </button>
+    <picture>
+        {fullDark && (
+            <source media="(prefers-color-scheme: dark)" srcset={fullDark.src} type="image/webp" />
+        )}
+        <img
+            src={full.src}
+            alt={alt}
+            width={src.width}
+            height={src.height}
+            loading="lazy"
+            decoding="async"
+            class:list={[
+                'max-h-[90vh] w-[95vw] max-w-[1600px] rounded-lg bg-surface object-contain',
+                isSvg && 'p-6',
+            ]}
+        />
+    </picture>
+</dialog>
+
+<script>
+    // Progressive enhancement: the link already opens the image; this shows it in place.
+    for (const trigger of document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]')) {
+        const dialog = document.getElementById(trigger.dataset.lightbox ?? '');
+
+        if (!(dialog instanceof HTMLDialogElement)) continue;
+
+        trigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            dialog.showModal();
+        });
+        // A click anywhere closes it: on the backdrop, the image or the close button.
+        dialog.addEventListener('click', () => dialog.close());
+    }
+</script>
