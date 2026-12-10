@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+    Source of public/og.png (1200×630). Uses only copy approved in src/i18n/en.ts and the
+    colours from src/styles/global.css. Fonts come from Astro's font cache, so run
+    `pnpm build` once first, then: `pnpm og` (see package.json).
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            @font-face {
+                font-family: 'Inter';
+                font-weight: 400;
+                src: url('../.astro/fonts/font-inter-400-normal-latin-af25a505b18c9b50.woff2');
+            }
+            @font-face {
+                font-family: 'Inter';
+                font-weight: 600;
+                src: url('../.astro/fonts/font-inter-600-normal-latin-0a9ea18affd31d2d.woff2');
+            }
+            @font-face {
+                font-family: 'JetBrains Mono';
+                font-weight: 400;
+                src: url('../.astro/fonts/font-jetbrains-mono-400-normal-latin-1beefd725b2d99eb.woff2');
+            }
+            * {
+                margin: 0;
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                width: 1200px;
+                height: 630px;
+                overflow: hidden;
+                background: #fff; /* canvas */
+                color: #18181b; /* ink: zinc-900 */
+                font-family: 'Inter', sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+            .card {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 64px;
+                height: 100%;
+                padding: 0 96px;
+                border-bottom: 12px solid #0f766e; /* accent: teal-700 */
+            }
+            img {
+                flex: none;
+                width: 280px;
+                height: 280px;
+                border-radius: 50%;
+                object-fit: cover;
+                box-shadow: 0 0 0 1px #e4e4e7; /* line: zinc-200 */
+            }
+            h1 {
+                font-size: 68px;
+                font-weight: 600;
+                letter-spacing: -0.025em;
+                line-height: 1.1;
+            }
+            .eyebrow {
+                margin-top: 24px;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 27px;
+                line-height: 1.5;
+                color: #52525b; /* muted: zinc-600 */
+            }
+            .domain {
+                position: absolute;
+                left: 96px;
+                bottom: 52px;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 24px;
+                color: #0f766e;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <img src="../src/assets/avatar.jpg" alt="" />
+            <div>
+                <h1>Aleksandr Pavliukov</h1>
+                <p class="eyebrow">Senior Backend Engineer<br />Laravel | Automation | AI</p>
+            </div>
+            <p class="domain">pavliukov.com</p>
+        </div>
+    </body>
+</html>

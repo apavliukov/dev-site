@@ -9,6 +9,7 @@ export const ui = {
         title: 'Aleksandr Pavliukov — Senior Backend Engineer',
         description:
             'Senior Backend Engineer. Backend systems, automation and AI features: lead generation, marketing integrations, LLM features in production.',
+        ogImageAlt: 'Aleksandr Pavliukov, Senior Backend Engineer: Laravel, automation, AI',
     },
     hero: {
         photoAlt: 'Aleksandr Pavliukov',
