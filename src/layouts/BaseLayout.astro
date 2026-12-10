@@ -74,6 +74,7 @@ const ogImageUrl = new URL(ogImage, Astro.site);
             ]}
         />
         <Font cssVariable="--font-jetbrains-mono" />
+        <slot name="head" />
     </head>
     <body>
         <main id="main" class="mx-auto w-full max-w-3xl px-6">
