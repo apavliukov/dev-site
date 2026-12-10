@@ -110,6 +110,13 @@ export const ui = {
         fiverr: 'Fiverr',
         newTab: 'opens in a new tab',
     },
+    // TODO(copy): draft, not approved yet.
+    notFound: {
+        title: 'Page not found',
+        label: '404',
+        text: 'This page does not exist or has moved. The case studies are all on the home page.',
+        home: 'Back to the home page',
+    },
     project: {
         back: 'All work',
         role: 'Role',
