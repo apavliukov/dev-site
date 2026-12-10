@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Legacy CRM to Laravel bidirectional sync architecture diagram">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --box: #ffffff;
+      --legacy-box: #f4f4f5;
+      --stroke: #d4d4d8;
+      --line: #71717a;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent-stroke: #0f766e;
+      --accent-fill: #f0fdfa;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #18181b;
+        --box: #09090b;
+        --legacy-box: #121215;
+        --stroke: #3f3f46;
+        --line: #a1a1aa;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent-stroke: #2dd4bf;
+        --accent-fill: #042f2e;
+      }
+    }
+    svg {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .canvas { fill: var(--bg); }
+    .box { fill: var(--box); stroke: var(--stroke); stroke-width: 1.5; }
+    .legacy { fill: var(--legacy-box); stroke: var(--stroke); stroke-width: 1.5; }
+    .accent { fill: var(--accent-fill); stroke: var(--accent-stroke); stroke-width: 1.5; }
+    .connector { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .accent-connector { fill: none; stroke: var(--accent-stroke); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .label { fill: var(--text); font-size: 11px; font-weight: 500; }
+    .sublabel { fill: var(--muted); font-size: 9.5px; }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--line)" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--accent-stroke)" />
+    </marker>
+  </defs>
+
+  <rect class="canvas" width="640" height="360" />
+
+  
+  <path class="dashed" d="M 110 86 Q 320 18 530 86" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+  <rect class="canvas" x="276" y="34" width="88" height="20" rx="4" />
+  <text class="sublabel" x="320" y="48" text-anchor="middle">one login</text>
+
+  
+  <g transform="translate(42, 88)">
+    <rect class="legacy" x="0" y="0" width="136" height="54" rx="6" />
+    <text class="label" x="68" y="31" text-anchor="middle">Legacy PHP app</text>
+
+    <line class="connector" x1="68" y1="54" x2="68" y2="86" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+
+    
+    <path class="legacy" d="M 12 100 L 12 162 A 56 12 0 0 0 124 162 L 124 100 Z" />
+    <ellipse class="legacy" cx="68" cy="100" rx="56" ry="12" />
+    <text class="label" x="68" y="136" text-anchor="middle">MySQL</text>
+    <text class="sublabel" x="68" y="152" text-anchor="middle">73 tables</text>
+  </g>
+
+  
+  <g transform="translate(248, 88)">
+    <rect class="box" x="0" y="0" width="144" height="46" rx="6" />
+    <text class="label" x="72" y="27" text-anchor="middle">RabbitMQ</text>
+  </g>
+
+  
+  <line class="connector" x1="182" y1="111" x2="244" y2="111" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+
+  
+  <line class="connector" x1="320" y1="138" x2="320" y2="174" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+
+  
+  <g transform="translate(220, 178)">
+    <rect class="accent" x="0" y="0" width="200" height="148" rx="6" />
+    <text class="label" x="100" y="24" text-anchor="middle">Sync package</text>
+
+    <rect class="box" x="14" y="36" width="172" height="28" rx="6" />
+    <text class="label" x="100" y="54" text-anchor="middle">entity mappings</text>
+
+    <rect class="box" x="14" y="72" width="172" height="28" rx="6" />
+    <text class="label" x="100" y="90" text-anchor="middle">pivots · files</text>
+
+    <rect class="box" x="14" y="108" width="172" height="28" rx="6" />
+    <text class="label" x="100" y="126" text-anchor="middle">old ID ↔ new ID</text>
+  </g>
+
+  
+  <line class="accent-connector" x1="424" y1="234" x2="470" y2="234" marker-start="url(#arrow-accent)" marker-end="url(#arrow-accent)" />
+
+  
+  <g transform="translate(462, 88)">
+    <rect class="box" x="0" y="0" width="136" height="54" rx="6" />
+    <text class="label" x="68" y="31" text-anchor="middle">Laravel app</text>
+
+    <line class="connector" x1="68" y1="54" x2="68" y2="86" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+
+    
+    <path class="box" d="M 12 100 L 12 162 A 56 12 0 0 0 124 162 L 124 100 Z" />
+    <ellipse class="box" cx="68" cy="100" rx="56" ry="12" />
+    <text class="label" x="68" y="136" text-anchor="middle">Tenant DB</text>
+    <text class="sublabel" x="68" y="152" text-anchor="middle">new schema</text>
+  </g>
+</svg>

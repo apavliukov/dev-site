@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Shopify bundle configuration modes and validation flow">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --box: #ffffff;
+      --stroke: #d4d4d8;
+      --line: #71717a;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent-stroke: #0f766e;
+      --accent-fill: #f0fdfa;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #18181b;
+        --box: #09090b;
+        --stroke: #3f3f46;
+        --line: #a1a1aa;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent-stroke: #2dd4bf;
+        --accent-fill: #042f2e;
+      }
+    }
+    svg {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .canvas { fill: var(--bg); }
+    .box { fill: var(--box); stroke: var(--stroke); stroke-width: 1.5; }
+    .accent { fill: var(--accent-fill); stroke: var(--accent-stroke); stroke-width: 1.5; }
+    .connector { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .accent-connector { fill: none; stroke: var(--accent-stroke); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .label { fill: var(--text); font-size: 11px; font-weight: 500; }
+    .sublabel { fill: var(--muted); font-size: 9px; }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--line)" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--accent-stroke)" />
+    </marker>
+  </defs>
+
+  <rect class="canvas" width="640" height="360" />
+
+  
+  
+  <g transform="translate(40, 44)">
+    <rect class="box" x="0" y="0" width="96" height="72" rx="6" />
+    <rect class="box" x="12" y="12" width="72" height="10" rx="2" />
+    <rect class="box" x="12" y="28" width="72" height="10" rx="2" />
+    <text class="label" x="48" y="58" text-anchor="middle">Form</text>
+  </g>
+
+  
+  <g transform="translate(40, 144)">
+    <rect class="box" x="0" y="0" width="96" height="72" rx="6" />
+    <line class="connector" x1="22" y1="22" x2="74" y2="22" />
+    <circle class="accent" cx="22" cy="22" r="7" />
+    <circle class="box" cx="48" cy="22" r="7" />
+    <circle class="box" cx="74" cy="22" r="7" />
+    <text class="sublabel" x="22" y="25" text-anchor="middle">1</text>
+    <text class="sublabel" x="48" y="25" text-anchor="middle">2</text>
+    <text class="sublabel" x="74" y="25" text-anchor="middle">3</text>
+    <text class="label" x="48" y="58" text-anchor="middle">Wizard</text>
+  </g>
+
+  
+  <g transform="translate(40, 244)">
+    <rect class="box" x="0" y="0" width="96" height="72" rx="6" />
+    <rect class="box" x="12" y="10" width="52" height="14" rx="4" />
+    <rect class="box" x="32" y="28" width="52" height="14" rx="4" />
+    <text class="label" x="48" y="58" text-anchor="middle">AI chat</text>
+  </g>
+
+  
+  <path class="connector" d="M 136 80 L 160 80 L 160 166 L 182 166" marker-end="url(#arrow)" />
+  <line class="connector" x1="136" y1="180" x2="182" y2="180" marker-end="url(#arrow)" />
+  <path class="connector" d="M 136 280 L 160 280 L 160 194 L 182 194" marker-end="url(#arrow)" />
+
+  
+  <g transform="translate(186, 134)">
+    <rect class="accent" x="0" y="0" width="108" height="92" rx="6" />
+    <text class="label" x="54" y="34" text-anchor="middle" style="font-size: 16px;">{ }</text>
+    <text class="label" x="54" y="60" text-anchor="middle">Bundle</text>
+    <text class="label" x="54" y="75" text-anchor="middle">schema</text>
+  </g>
+
+  
+  <line class="accent-connector" x1="294" y1="180" x2="320" y2="180" marker-end="url(#arrow-accent)" />
+
+  
+  <g transform="translate(324, 128)">
+    <rect class="accent" x="0" y="0" width="122" height="104" rx="6" />
+    
+    <path class="box" d="M 61 14 L 75 20 L 75 31 C 75 40 61 46 61 46 C 61 46 47 40 47 31 L 47 20 Z" />
+    <polyline class="accent-connector" points="56,30 60,34 67,26" />
+    <text class="label" x="61" y="66" text-anchor="middle">Validation</text>
+    <text class="sublabel" x="61" y="82" text-anchor="middle">schema +</text>
+    <text class="sublabel" x="61" y="94" text-anchor="middle">checkout dry run</text>
+  </g>
+
+  
+  <line class="accent-connector" x1="446" y1="180" x2="470" y2="180" marker-end="url(#arrow-accent)" />
+
+  
+  <g transform="translate(474, 108)">
+    <rect class="box" x="0" y="0" width="124" height="58" rx="6" />
+    <text class="sublabel" x="14" y="18">+ qty: 2</text>
+    <text class="sublabel" x="14" y="31">− tier: basic</text>
+    <text class="label" x="62" y="48" text-anchor="middle">Review + save</text>
+  </g>
+
+  
+  <line class="connector" x1="536" y1="166" x2="536" y2="196" marker-end="url(#arrow)" />
+
+  
+  <g transform="translate(474, 200)">
+    <rect class="box" x="0" y="0" width="124" height="62" rx="6" />
+    
+    <rect class="box" x="52" y="16" width="20" height="20" rx="3" />
+    <path class="connector" d="M 57 16 C 57 10, 67 10, 67 16" />
+    <text class="label" x="62" y="51" text-anchor="middle">Shopify store</text>
+  </g>
+</svg>
