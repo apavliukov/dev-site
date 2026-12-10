@@ -5,6 +5,6 @@ export const site = {
     name: 'Aleksandr Pavliukov',
     github: 'https://github.com/apavliukov',
     linkedin: 'https://www.linkedin.com/in/aleksandr-pavliukov',
-    email: 'alexander.pavliukov@gmail.com',
+    email: 'aleksandr@pavliukov.com',
     fiverr: 'https://www.fiverr.com/alexpavliukov',
 } as const;
