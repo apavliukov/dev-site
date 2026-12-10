@@ -1,0 +1,15 @@
+---
+import Section from '../Section.astro';
+import { ui } from '../../i18n/en';
+---
+
+<Section id="stack" title={ui.stack.title}>
+    <dl class="grid gap-4">
+        {ui.stack.groups.map((group) => (
+            <div class="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <dt class="font-mono text-sm text-muted sm:pt-0.5">{group.title}</dt>
+                <dd>{group.items.join(', ')}</dd>
+            </div>
+        ))}
+    </dl>
+</Section>

@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+
+import avatar from '../../assets/avatar.jpg';
+import { site } from '../../config/site';
+import { ui } from '../../i18n/en';
+import FiverrIcon from '../../icons/fiverr.svg';
+import GithubIcon from '../../icons/github.svg';
+import LinkedinIcon from '../../icons/linkedin.svg';
+import MailIcon from '../../icons/mail.svg';
+import { contacts } from '../../lib/contacts';
+
+const icons = { email: MailIcon, linkedin: LinkedinIcon, github: GithubIcon, fiverr: FiverrIcon };
+---
+
+<section aria-labelledby="hero-title" class="pt-6 pb-11 sm:pt-11">
+    {/*
+        Mobile: photo beside the name and title, the links in a full-width row under them.
+        From sm: the photo spans both rows, beside the name, title and links.
+    */}
+    <div class="grid grid-cols-[auto_1fr] items-center gap-x-4 sm:gap-x-5">
+        <Image
+            src={avatar}
+            alt={ui.hero.photoAlt}
+            width={112}
+            densities={[1, 2]}
+            loading="eager"
+            fetchpriority="high"
+            class="size-20 max-w-none rounded-full sm:row-span-2 sm:size-28"
+        />
+        <div class="sm:self-end">
+            <h1 id="hero-title" class="text-2xl font-semibold tracking-tight sm:text-4xl">
+                {site.name}
+            </h1>
+            <p class="mt-2 font-mono text-sm text-muted">
+                {ui.hero.eyebrow.map((item, index) =>
+                    index < ui.hero.eyebrow.length - 1 ? (
+                        <Fragment>
+                            <span class="min-[360px]:whitespace-nowrap">{item} |</span>{' '}
+                        </Fragment>
+                    ) : (
+                        <span class="min-[360px]:whitespace-nowrap">{item}</span>
+                    ),
+                )}
+            </p>
+        </div>
+        <div class="col-span-2 mt-3 flex flex-wrap items-center gap-x-4 sm:col-span-1 sm:col-start-2 sm:mt-1 sm:self-start">
+            <ul class="-ml-2 flex gap-1">
+                {contacts.map((contact) => {
+                    const Icon = icons[contact.id];
+
+                    return (
+                        <li>
+                            <a
+                                href={contact.href}
+                                aria-label={
+                                    contact.external
+                                        ? `${contact.label} (${ui.contact.newTab})`
+                                        : contact.label
+                                }
+                                {...(contact.external && {
+                                    target: '_blank',
+                                    rel: 'noopener noreferrer',
+                                })}
+                                class="inline-flex size-9 items-center justify-center rounded-md text-muted no-underline hover:text-accent"
+                            >
+                                <Icon width={20} height={20} aria-hidden="true" />
+                            </a>
+                        </li>
+                    );
+                })}
+            </ul>
+            <p class="font-mono text-sm text-muted">{ui.hero.location.join(' | ')}</p>
+        </div>
+    </div>
+    <p class="mt-7 max-w-2xl text-xl leading-relaxed text-muted sm:text-2xl">{ui.hero.lead}</p>
+</section>

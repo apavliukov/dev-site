@@ -1,0 +1,16 @@
+---
+import Section from '../Section.astro';
+import { ui } from '../../i18n/en';
+---
+
+<Section id="services" title={ui.services.title}>
+    {/* Subgrid: titles share one row, so every text starts on the same line. */}
+    <ul class="grid gap-10 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-2">
+        {ui.services.items.map((item) => (
+            <li class="sm:row-span-2 sm:grid sm:grid-rows-subgrid">
+                <h3 class="font-semibold">{item.title}</h3>
+                <p class="mt-2 text-muted sm:mt-0">{item.text}</p>
+            </li>
+        ))}
+    </ul>
+</Section>

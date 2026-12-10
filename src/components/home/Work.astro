@@ -1,0 +1,19 @@
+---
+import Section from '../Section.astro';
+import WorkCard from '../WorkCard.astro';
+import { ui } from '../../i18n/en';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+---
+
+<Section id="work" title={ui.work.title}>
+    {/* The first case is the strongest: it spans the grid, the rest go two per row. */}
+    <ul class="grid gap-4 sm:grid-cols-2">
+        {projects.map((project, index) => (
+            <li class:list={[index === 0 && 'sm:col-span-2']}>
+                <WorkCard project={project} featured={index === 0} />
+            </li>
+        ))}
+    </ul>
+</Section>

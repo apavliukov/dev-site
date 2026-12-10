@@ -1,0 +1,23 @@
+---
+import Section from '../Section.astro';
+import { ui } from '../../i18n/en';
+import { contacts } from '../../lib/contacts';
+---
+
+<Section id="contact" title={ui.contact.title}>
+    <dl class="grid gap-4">
+        {contacts.map((contact) => (
+            <div class="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <dt class="font-mono text-sm text-muted sm:pt-0.5">{contact.label}</dt>
+                <dd>
+                    <a
+                        href={contact.href}
+                        {...(contact.external && { target: '_blank', rel: 'noopener noreferrer' })}
+                    >
+                        {contact.text}
+                    </a>
+                </dd>
+            </div>
+        ))}
+    </dl>
+</Section>
