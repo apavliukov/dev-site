@@ -13,6 +13,8 @@ interface Props {
 
 const { project, featured = false } = Astro.props;
 const { title, summary, stack, period, cover, coverDark, coverAlt, offer } = project.data;
+// A screenshot fills the whole side of the featured card; a diagram must not be cropped.
+const fill = featured && cover.format !== 'svg';
 ---
 
 <article
@@ -25,15 +27,16 @@ const { title, summary, stack, period, cover, coverDark, coverAlt, offer } = pro
         class:list={[
             'flex items-center border-b border-line bg-surface',
             featured && 'sm:w-1/2 sm:shrink-0 sm:border-b-0 sm:border-l',
+            fill && 'sm:relative',
         ]}
     >
         {/* The frame, not the image, is 16:9, so every card in a row lines up. */}
-        <div class="aspect-video w-full">
+        <div class:list={['aspect-video w-full', fill && 'sm:absolute sm:inset-0 sm:aspect-auto']}>
             <Cover
                 src={cover}
                 dark={coverDark}
                 alt={coverAlt}
-                width={360}
+                width={fill ? 640 : 360}
                 class:list={[
                     'size-full',
                     cover.format === 'svg' ? 'object-contain p-3' : 'object-cover',
