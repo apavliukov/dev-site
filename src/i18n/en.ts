@@ -31,7 +31,7 @@ export const ui = {
             },
             {
                 title: 'Automation & AI features',
-                text: 'LLM features in production: vacancy setup, candidate evaluation, review drafts, AI-assisted configuration. n8n for the workflows around them.',
+                text: 'LLM features in production: vacancy setup, candidate evaluation, review drafts, AI-assisted configuration. n8n for the workflows around them. AI-first development with coding agents.',
             },
         ],
     },
@@ -92,6 +92,8 @@ export const ui = {
                     'Anthropic API',
                     'Laravel AI SDK',
                     'TypeSafe Jev',
+                    'Claude Code',
+                    'OpenAI Codex',
                     'n8n',
                     'Make',
                 ],
