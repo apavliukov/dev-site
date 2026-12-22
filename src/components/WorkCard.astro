@@ -9,9 +9,11 @@ interface Props {
     project: CollectionEntry<'projects'>;
     /** Full-width card with the image beside the text. */
     featured?: boolean;
+    /** Side of the image in a featured card. */
+    imageSide?: 'left' | 'right';
 }
 
-const { project, featured = false } = Astro.props;
+const { project, featured = false, imageSide = 'right' } = Astro.props;
 const { title, summary, stack, period, cover, coverDark, coverAlt, offer } = project.data;
 // A screenshot fills the whole side of the featured card; a diagram must not be cropped.
 const fill = featured && cover.format !== 'svg';
@@ -20,13 +22,14 @@ const fill = featured && cover.format !== 'svg';
 <article
     class:list={[
         'group relative flex h-full flex-col overflow-hidden rounded-lg border border-line transition-colors hover:border-accent',
-        featured && 'sm:flex-row-reverse',
+        featured && (imageSide === 'left' ? 'sm:flex-row' : 'sm:flex-row-reverse'),
     ]}
 >
     <div
         class:list={[
             'flex items-center border-b border-line bg-surface',
-            featured && 'sm:w-1/2 sm:shrink-0 sm:border-b-0 sm:border-l',
+            featured && 'sm:w-1/2 sm:shrink-0 sm:border-b-0',
+            featured && (imageSide === 'left' ? 'sm:border-r' : 'sm:border-l'),
             fill && 'sm:relative',
         ]}
     >

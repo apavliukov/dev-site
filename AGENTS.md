@@ -24,7 +24,7 @@ No site header, nav or footer: the index is one page, in-page anchors add nothin
 1. **Hero**: photo, name, positioning line, contact icons (email, LinkedIn, GitHub, Fiverr) under them with the location beside them as plain text, no icon ("Serbia, CET | Remote": an icon there would look like a fifth link), then one lead paragraph. No buttons: no "Get in touch", no CV download.
    Positioning: not Laravel only: backend, automation and AI development.
 2. **What I do**: three short blocks: Backend & Laravel products; Marketing & integrations (lead flows, CRM, Conversions API); Automation & AI features (LLM features in production code, n8n).
-3. **Selected work**: 6 case cards from the collection (cover, title, one-line outcome, stack tags). The first spans the full width with its cover beside the text; the rest go two per row.
+3. **Selected work**: 6 case cards from the collection (cover, title, one-line outcome, stack tags). The first two span the full width with the cover beside the text, on the right and then on the left; the rest go two per row.
 4. **Stack**: plain grouped list, no ratings. Values come from my CV.
 5. **Contact**: email, LinkedIn, GitHub (github.com/apavliukov), Fiverr (fiverr.com/alexpavliukov). No lead line and no location: the location is in the hero.
 
