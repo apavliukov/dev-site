@@ -62,3 +62,21 @@
         @apply bg-accent text-canvas;
     }
 }
+
+/*
+ * Captions in case study text: an italic paragraph right after an image sits close to it.
+ * In the utilities layer, because the typography plugin sets its margins there.
+ */
+@layer utilities {
+    .prose p:has(> img:only-child):has(+ p > em:only-child) {
+        margin-bottom: 0;
+
+        & > img {
+            margin-bottom: 0;
+        }
+
+        & + p {
+            margin-top: 0.5rem;
+        }
+    }
+}
