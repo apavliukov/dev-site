@@ -16,6 +16,9 @@ order: 1
 cover: ../../assets/work/subotica/cover-noon.jpg
 coverDark: ../../assets/work/subotica/cover-dusk.jpg
 coverAlt: 'Subotica City Hall in the 3D walk: a red facade with a patterned roof and a tall clock tower, seen across a lawn, with the Blue Fountain on the right.'
+ogImage:
+    src: /og/ai-first-3d-city.jpg
+    alt: 'Subotica City Hall in the 3D walk at golden hour, with the title "AI-first development: a 3D city built with coding agents".'
 links:
     - label: Open the 3D walk
       href: https://subotica.pavliukov.com/

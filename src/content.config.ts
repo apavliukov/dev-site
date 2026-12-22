@@ -29,6 +29,8 @@ const projects = defineCollection({
                     caption: z.string(),
                 })
                 .optional(),
+            /** Own social image, 1200×630 in `public/`; the shared one by default. */
+            ogImage: z.object({ src: z.string().startsWith('/'), alt: z.string() }).optional(),
             links: z.array(z.object({ label: z.string(), href: z.url() })).optional(),
             /** A ready-made package of this work for sale, e.g. a Fiverr gig. */
             offer: z.url().optional(),

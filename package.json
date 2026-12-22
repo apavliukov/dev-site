@@ -11,7 +11,8 @@
         "preview": "astro preview",
         "astro": "astro",
         "check": "astro check",
-        "og": "google-chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot=public/og.png \"file://$PWD/scripts/og-image.html\""
+        "og": "google-chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot=public/og.png \"file://$PWD/scripts/og-image.html\"",
+        "og:3d-city": "google-chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot=public/og/ai-first-3d-city.jpg \"file://$PWD/scripts/og-3d-city.html\""
     },
     "dependencies": {
         "@astrojs/sitemap": "^3.7.7",

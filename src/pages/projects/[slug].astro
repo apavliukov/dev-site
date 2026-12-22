@@ -31,12 +31,19 @@ const {
     coverDark,
     coverAlt,
     screenshot,
+    ogImage,
     offer,
 } = project.data;
 const { Content } = await render(project);
 ---
 
-<BaseLayout title={title} description={summary} ogType="article">
+<BaseLayout
+    title={title}
+    description={summary}
+    ogType="article"
+    ogImage={ogImage?.src}
+    ogImageAlt={ogImage?.alt}
+>
     <article class="pt-6 pb-11 sm:pt-11">
         <a
             href="/#work"
