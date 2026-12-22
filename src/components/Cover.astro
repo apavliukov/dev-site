@@ -18,7 +18,9 @@ const { src, dark, alt, width, class: className, loading = 'lazy' } = Astro.prop
 // SVG is served as is: it scales by itself and keeps its prefers-color-scheme styles.
 const isSvg = src.format === 'svg';
 
-const options = { widths: [width, width * 2], sizes: `${width}px`, format: 'webp' as const };
+// Below its full width an image spans the page minus the side padding (px-6 on each side).
+const sizes = `(min-width: ${width + 48}px) ${width}px, calc(100vw - 3rem)`;
+const options = { widths: [width, width * 2], sizes, format: 'webp' as const };
 const light = isSvg ? await getImage({ src }) : await getImage({ src, ...options });
 const darkImage = dark && !isSvg ? await getImage({ src: dark, ...options }) : undefined;
 ---

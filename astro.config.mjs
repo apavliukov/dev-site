@@ -8,6 +8,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     site: 'https://pavliukov.com',
     integrations: [sitemap()],
+    // Images in case study text get a srcset, so phones do not load the desktop size.
+    image: { layout: 'constrained' },
     fonts: [
         {
             name: 'Inter',
