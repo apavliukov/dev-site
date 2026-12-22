@@ -16,7 +16,7 @@ stack:
     - Sentry
 role: Sole developer
 period: 2024 — present
-order: 1
+order: 2
 cover: ../../assets/diagrams/lead-generation.svg
 coverAlt: 'Order flow: landing pages post to one intake with duplicate rules, then a delivery queue sends each order to Pipedrive, Meta Conversions API, TikTok Events API and SendGrid, recording a receipt for each delivery. An hourly reconciler puts orders with a missing receipt back into the queue.'
 ---

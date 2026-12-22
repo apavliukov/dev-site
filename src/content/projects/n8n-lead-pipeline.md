@@ -12,7 +12,7 @@ stack:
     - GitHub Actions
 role: Own project
 period: '2026'
-order: 2
+order: 3
 cover: ../../assets/diagrams/n8n-pipeline.svg
 coverAlt: 'The pipeline as n8n nodes: webhook, validation, duplicate check in HubSpot and an AI spam check with TypeSafe Jev, then the HubSpot deal, the order email, the Meta event and done. Failed steps are retried after 15 minutes, 1, 3, 12 and 24 hours, then a Telegram alert goes out.'
 screenshot:
@@ -34,7 +34,7 @@ My [lead-generation platform](/projects/lead-generation-platform/) runs on Larav
 
 I wanted to learn n8n on a real problem rather than a toy one, and to see whether it can meet the requirements of a production lead flow without a custom backend to write and maintain. Laravel is the better choice when there is a lot of custom logic or an admin panel to build; for moving orders from forms to a CRM, n8n is a sound alternative.
 
-A landing page may send the same order twice, and it must still become one deal. A customer who orders again a week later must be recognised. If HubSpot is down for ten minutes, no order may be lost. A form filled in by a bot must not reach the sales team unnoticed.
+A landing page may send the same order twice, and it must still become one deal. A customer who orders again a week later must be recognized. If HubSpot is down for ten minutes, no order may be lost. A form filled in by a bot must not reach the sales team unnoticed.
 
 ## What I did
 
