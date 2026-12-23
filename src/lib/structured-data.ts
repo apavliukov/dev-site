@@ -23,8 +23,9 @@ export function projectGraph({ id, data }: CollectionEntry<'projects'>, base: UR
                 headline: data.title,
                 description: data.summary,
                 image: new URL(data.ogImage?.src ?? '/og.png', base).href,
-                datePublished: isoDate(data.published),
-                dateModified: isoDate(data.updated ?? data.published),
+                // Google wants a time and a zone, so dates go out as midnight UTC.
+                datePublished: data.published.toISOString(),
+                dateModified: (data.updated ?? data.published).toISOString(),
                 inLanguage: 'en',
                 mainEntityOfPage: url,
                 author,
@@ -38,8 +39,4 @@ export function projectGraph({ id, data }: CollectionEntry<'projects'>, base: UR
             },
         ],
     };
-}
-
-function isoDate(date: Date): string {
-    return date.toISOString().slice(0, 10);
 }
