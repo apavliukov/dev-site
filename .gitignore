@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # playwright mcp screenshots
 .playwright-mcp/
+
+# private planning notes
+docs/
