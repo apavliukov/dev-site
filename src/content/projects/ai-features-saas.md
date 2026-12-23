@@ -45,3 +45,5 @@ Every model call costs money and can return something wrong. In hiring a wrong a
 ## Result
 
 Vacancy setup, candidate evaluation and the review drafts are in production. Recruiters have created 20–30 vacancies on the hiring platform, and candidates have sent over 1,000 applications.
+
+The same rule, that the model proposes and a person approves, shapes the [AI setup of a Shopify app](/projects/shopify-bundle-ai-config/).

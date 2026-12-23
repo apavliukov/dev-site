@@ -49,3 +49,5 @@ I built one intake that every landing page posts to, designed so that a failing 
 The platform has been in production since August 2024 and has processed about 40,000 orders. I designed and built it, and I keep it running; over 300 automated tests cover it.
 
 A new landing page is now connected with a site token and a field map instead of a copy of the delivery code, so new pages go live faster. Every order carries the Meta or TikTok campaign and ad that brought it, so the team sees which ads bring orders, how many of them are duplicates, and what each lead costs.
+
+I later ported the core of this flow to [n8n](/projects/n8n-lead-pipeline/), with the code public on GitHub.

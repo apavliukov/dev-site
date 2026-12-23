@@ -41,3 +41,5 @@ I proposed to build a step-by-step wizard first, with AI generation at its end, 
 ## Result
 
 All three modes work end to end, with Claude Opus on the Anthropic API. Because the wizard had already fixed the schema, the chat was much easier to build, and the three modes behave the same way wherever a merchant starts.
+
+I took a similar approach to [AI features in two SaaS products](/projects/ai-features-saas/).
