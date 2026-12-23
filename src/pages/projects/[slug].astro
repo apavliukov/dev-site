@@ -8,6 +8,7 @@ import { site } from '../../config/site';
 import { ui } from '../../i18n/en';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProjects } from '../../lib/projects';
+import { projectGraph } from '../../lib/structured-data';
 
 export async function getStaticPaths() {
     const projects = await getProjects();
@@ -22,6 +23,7 @@ interface Props {
 const { project } = Astro.props;
 const {
     title,
+    seoTitle,
     summary,
     role,
     period,
@@ -39,11 +41,17 @@ const { Content } = await render(project);
 
 <BaseLayout
     title={title}
+    seoTitle={seoTitle}
     description={summary}
     ogType="article"
     ogImage={ogImage?.src}
     ogImageAlt={ogImage?.alt}
 >
+    <script
+        slot="head"
+        type="application/ld+json"
+        set:html={JSON.stringify(projectGraph(project, Astro.site!))}
+    />
     <article class="pt-6 pb-11 sm:pt-11">
         <a
             href="/#work"

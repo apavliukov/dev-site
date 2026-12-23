@@ -1,5 +1,6 @@
 ---
 title: Lead-generation platform
+seoTitle: 'Laravel Lead Platform: Pipedrive and Meta Conversions API'
 summary: One intake for many landing-page domains, with every delivery recorded and retried. Live since August 2024, about 40,000 orders processed.
 stack:
     - Laravel
@@ -17,6 +18,8 @@ stack:
 role: Sole developer
 period: 2024 — present
 order: 2
+published: 2026-12-10
+updated: 2026-12-23
 cover: ../../assets/diagrams/lead-generation.svg
 coverAlt: 'Order flow: landing pages post to one intake with duplicate rules, then a delivery queue sends each order to Pipedrive, Meta Conversions API, TikTok Events API and SendGrid, recording a receipt for each delivery. An hourly reconciler puts orders with a missing receipt back into the queue.'
 ---

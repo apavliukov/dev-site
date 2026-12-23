@@ -1,5 +1,6 @@
 ---
 title: Legacy CRM → Laravel migration
+seoTitle: Legacy PHP to Laravel Migration with Two-Way Sync
 summary: A Composer package that maps a 73-table PHP 7.3 CRM onto a new Laravel schema and keeps both in sync, so the company could move over one part at a time.
 stack:
     - Laravel
@@ -12,6 +13,7 @@ stack:
 role: Senior developer
 period: 2024 — 2025
 order: 6
+published: 2026-12-10
 cover: ../../assets/diagrams/legacy-crm-sync.svg
 coverAlt: 'The legacy PHP app with its MySQL database and the new Laravel app with its tenant database share one login. The legacy app exchanges events with RabbitMQ in both directions; the sync package handles entity mappings, pivot tables, files and the map of old and new IDs, and writes to the tenant database.'
 ---

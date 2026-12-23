@@ -10,6 +10,7 @@ import Work from '../components/home/Work.astro';
 import { site } from '../config/site';
 import { ui } from '../i18n/en';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { personRef } from '../lib/structured-data';
 
 // Structured data for search engines and assistants: who the site is about and where else
 // they are. Built from the same facts and copy as the page, no new text.
@@ -17,9 +18,7 @@ const photo = await getImage({ src: avatar, width: 400, format: 'jpg' });
 const [jobTitle, ...knowsAbout] = ui.hero.eyebrow;
 const person = {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: site.name,
-    url: new URL('/', Astro.site).href,
+    ...personRef(Astro.site!),
     image: new URL(photo.src, Astro.site).href,
     jobTitle,
     knowsAbout,

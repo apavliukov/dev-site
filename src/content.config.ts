@@ -7,12 +7,18 @@ const projects = defineCollection({
     schema: ({ image }) =>
         z.object({
             title: z.string(),
+            /** The whole `<title>` tag, worded for search; the page heading stays `title`. */
+            seoTitle: z.string(),
             /** One-line outcome, shown on the card and under the case title. */
             summary: z.string(),
             stack: z.array(z.string()),
             role: z.string(),
             period: z.string(),
             order: z.number(),
+            /** Publication date, for structured data and the sitemap. */
+            published: z.coerce.date(),
+            /** Date of the last change to the content itself, not to tags, order or layout. */
+            updated: z.coerce.date().optional(),
             /**
              * Card image, also shown on the case page. An SVG diagram carries its own
              * dark-mode styles; a raster image needs `coverDark` for the dark theme.

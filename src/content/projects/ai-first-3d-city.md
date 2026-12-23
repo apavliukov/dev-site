@@ -1,6 +1,7 @@
 ---
 title: 'AI-first development: a 3D city built with coding agents'
-summary: A real city center as a 3D walk in the browser, in a field I had never worked in. Coding agents wrote the code; I set the tasks, collected the evidence and checked the result.
+seoTitle: 'Subotica in 3D: A City Center Built with AI Coding Agents'
+summary: The center of Subotica, Serbia, as a 3D walk in the browser. Coding agents wrote the code; I set the tasks, collected the evidence and checked the result.
 stack:
     - OpenAI Codex
     - Claude Code
@@ -13,6 +14,7 @@ stack:
 role: Own project
 period: December 2026
 order: 1
+published: 2026-12-22
 cover: ../../assets/work/subotica/cover-noon.jpg
 coverDark: ../../assets/work/subotica/cover-dusk.jpg
 coverAlt: 'Subotica City Hall in the 3D walk: a red facade with a patterned roof and a tall clock tower, seen across a lawn, with the Blue Fountain on the right.'
