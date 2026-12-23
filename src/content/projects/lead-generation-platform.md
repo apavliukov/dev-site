@@ -39,10 +39,10 @@ I built one intake that every landing page posts to, designed so that a failing 
 - **Isolated delivery steps.** A queued job delivers the order to Pipedrive (contact, deal, the signed offer as a PDF), the Meta Conversions API and the TikTok Events API (hashed data, only for orders their ads brought), and SendGrid. One broken service does not hold back the others.
 - **A receipt for every delivery.** Each successful delivery is recorded, and an hourly job re-queues orders that miss a receipt, skipping the steps that already succeeded.
 - **CRM stages flow back** from Pipedrive hourly, only while enough of the daily API budget is left, so new orders always come first.
-- **A Filament admin** shows every order with its deliveries and joins ad spend from the Meta and TikTok marketing APIs to orders by campaign and ad.
+- **A Filament admin** shows every order with its deliveries and joins ad spend from the Meta and TikTok marketing APIs to orders by campaign and ad. I planned the ad analytics with the agency's marketers: they owned the business side, I owned the technical side.
 
 ## Result
 
-The platform has been in production since August 2024 and has processed about 40,000 orders. I built it alone and keep running it; over 300 automated tests cover it.
+The platform has been in production since August 2024 and has processed about 40,000 orders. I designed and built it, and I keep it running; over 300 automated tests cover it.
 
 A new landing page is now connected with a site token and a field map instead of a copy of the delivery code, so new pages go live faster. Every order carries the Meta or TikTok campaign and ad that brought it, so the team sees which ads bring orders, how many of them are duplicates, and what each lead costs.
