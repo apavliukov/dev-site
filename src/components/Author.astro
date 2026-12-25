@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+
+import ContactIcons from './ContactIcons.astro';
+import Tagline from './Tagline.astro';
+import avatar from '../assets/avatar.jpg';
+import { site } from '../config/site';
+---
+
+{/* Closes an article or a case: a reader from search has not seen the home page. */}
+<aside
+    aria-label={site.name}
+    class="mt-12 flex items-start gap-4 border-t border-line py-12 sm:gap-5"
+>
+    {/* Decorative here: the name is right beside it. */}
+    <Image
+        src={avatar}
+        alt=""
+        width={64}
+        densities={[1, 2]}
+        class="size-16 max-w-none shrink-0 rounded-full"
+    />
+    <div>
+        <p class="text-lg font-semibold">
+            <a href="/" class="text-ink no-underline hover:text-accent">
+                {site.name}
+            </a>
+        </p>
+        <Tagline />
+        <div class="mt-2">
+            <ContactIcons />
+        </div>
+    </div>
+</aside>

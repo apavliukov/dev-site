@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 
+import Author from '../../components/Author.astro';
 import Prose from '../../components/Prose.astro';
 import StackTags from '../../components/StackTags.astro';
 import ZoomableImage from '../../components/ZoomableImage.astro';
@@ -53,7 +54,7 @@ const { Content } = await render(project);
         type="application/ld+json"
         set:html={JSON.stringify(projectGraph(project, Astro.site!))}
     />
-    <article class="pt-6 pb-11 sm:pt-11">
+    <article class="pt-6 sm:pt-12">
         <a
             href="/#work"
             class="font-mono text-sm text-muted no-underline hover:text-accent hover:underline"
@@ -145,5 +146,7 @@ const { Content } = await render(project);
                 </p>
             </aside>
         )}
+
+        <Author />
     </article>
 </BaseLayout>

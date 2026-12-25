@@ -1,0 +1,34 @@
+---
+import { ui } from '../i18n/en';
+import FiverrIcon from '../icons/fiverr.svg';
+import GithubIcon from '../icons/github.svg';
+import LinkedinIcon from '../icons/linkedin.svg';
+import MailIcon from '../icons/mail.svg';
+import { contacts } from '../lib/contacts';
+
+const icons = { email: MailIcon, linkedin: LinkedinIcon, github: GithubIcon, fiverr: FiverrIcon };
+---
+
+<ul class="-ml-2 flex gap-1">
+    {contacts.map((contact) => {
+        const Icon = icons[contact.id];
+
+        return (
+            <li>
+                <a
+                    href={contact.href}
+                    aria-label={
+                        contact.external ? `${contact.label} (${ui.contact.newTab})` : contact.label
+                    }
+                    {...(contact.external && {
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                    })}
+                    class="inline-flex size-9 items-center justify-center rounded-md text-muted no-underline hover:text-accent"
+                >
+                    <Icon width={20} height={20} aria-hidden="true" />
+                </a>
+            </li>
+        );
+    })}
+</ul>

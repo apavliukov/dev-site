@@ -1,0 +1,15 @@
+---
+import { ui } from '../i18n/en';
+---
+
+<p class="mt-2 font-mono text-sm text-muted">
+    {ui.hero.eyebrow.map((item, index) =>
+        index < ui.hero.eyebrow.length - 1 ? (
+            <Fragment>
+                <span class="min-[360px]:whitespace-nowrap">{item} |</span>{' '}
+            </Fragment>
+        ) : (
+            <span class="min-[360px]:whitespace-nowrap">{item}</span>
+        ),
+    )}
+</p>
