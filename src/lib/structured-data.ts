@@ -9,10 +9,28 @@ export function personRef(base: URL) {
     return { '@type': 'Person', '@id': `${url}#person`, name: site.name, url };
 }
 
-/** Structured data of a case page: the article and its place under the home page. */
+/** Structured data of a case page. */
 export function projectGraph({ id, data }: CollectionEntry<'projects'>, base: URL) {
+    return pageGraph(`/projects/${id}/`, { ...data, image: data.ogImage?.src }, base);
+}
+
+/** Structured data of an article page. */
+export function articleGraph({ id, data }: CollectionEntry<'articles'>, base: URL) {
+    return pageGraph(`/articles/${id}/`, data, base);
+}
+
+interface Page {
+    title: string;
+    summary: string;
+    image?: string;
+    published?: Date;
+    updated?: Date;
+}
+
+/** The article and its place under the home page. */
+function pageGraph(path: string, data: Page, base: URL) {
     const author = personRef(base);
-    const url = new URL(`/projects/${id}/`, base).href;
+    const url = new URL(path, base).href;
 
     return {
         '@context': 'https://schema.org',
@@ -22,10 +40,10 @@ export function projectGraph({ id, data }: CollectionEntry<'projects'>, base: UR
                 '@id': `${url}#article`,
                 headline: data.title,
                 description: data.summary,
-                image: new URL(data.ogImage?.src ?? '/og.png', base).href,
+                image: new URL(data.image ?? '/og.png', base).href,
                 // Google wants a time and a zone, so dates go out as midnight UTC.
-                datePublished: data.published.toISOString(),
-                dateModified: (data.updated ?? data.published).toISOString(),
+                datePublished: data.published?.toISOString(),
+                dateModified: (data.updated ?? data.published)?.toISOString(),
                 inLanguage: 'en',
                 mainEntityOfPage: url,
                 author,

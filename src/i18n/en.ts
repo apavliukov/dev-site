@@ -2,7 +2,7 @@
  * Every user-facing string lives here, so a second language means a second
  * file, not a hunt through components.
  *
- * All copy here is approved.
+ * All copy here is approved, except the strings marked TODO(copy).
  */
 export const ui = {
     meta: {
@@ -117,6 +117,14 @@ export const ui = {
         label: '404',
         text: 'This page does not exist or has moved. The case studies are all on the home page.',
         home: 'Back to the home page',
+    },
+    // TODO(copy): approve with the first article.
+    article: {
+        back: 'All articles',
+        updated: 'updated',
+        draft: 'Draft, visible only on the dev server',
+        copy: 'Copy',
+        copied: 'Copied',
     },
     project: {
         back: 'All work',

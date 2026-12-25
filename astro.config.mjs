@@ -7,16 +7,16 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 /**
- * Last content change of a case page, from its frontmatter: the config cannot read the
+ * Last content change of a case or an article, from its frontmatter: the config cannot read the
  * content collection. Undefined for other pages: no date is better than the build date.
  * @param {string} url
  */
 function lastmod(url) {
-    const slug = new URL(url).pathname.match(/^\/projects\/([^/]+)\/$/)?.[1];
+    const slug = new URL(url).pathname.match(/^\/((?:projects|articles)\/[^/]+)\/$/)?.[1];
 
     if (!slug) return undefined;
 
-    const file = new URL(`./src/content/projects/${slug}.md`, import.meta.url);
+    const file = new URL(`./src/content/${slug}.md`, import.meta.url);
     const frontmatter = readFileSync(file, 'utf8').split('---')[1];
     const date = (/** @type {string} */ key) =>
         frontmatter.match(new RegExp(`^${key}: (\\d{4}-\\d{2}-\\d{2})$`, 'm'))?.[1];
@@ -50,6 +50,12 @@ export default defineConfig({
             fallbacks: ['monospace'],
         },
     ],
+    markdown: {
+        // The dark colours are switched on in global.css.
+        shikiConfig: {
+            themes: { light: 'github-light-high-contrast', dark: 'github-dark-default' },
+        },
+    },
     vite: {
         plugins: [tailwindcss()],
     },

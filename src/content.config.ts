@@ -43,4 +43,19 @@ const projects = defineCollection({
         }),
 });
 
-export const collections = { projects };
+const articles = defineCollection({
+    loader: glob({ base: './src/content/articles', pattern: '**/*.md' }),
+    schema: z.object({
+        title: z.string(),
+        /** The whole `<title>` tag, worded for search; the page heading stays `title`. */
+        seoTitle: z.string(),
+        /** Shown under the title and used as the meta description. */
+        summary: z.string(),
+        /** Publication date. An article without one is a draft: only the dev server shows it. */
+        published: z.coerce.date().optional(),
+        /** Date of the last change to the content itself. */
+        updated: z.coerce.date().optional(),
+    }),
+});
+
+export const collections = { projects, articles };

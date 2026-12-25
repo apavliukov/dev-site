@@ -1,0 +1,42 @@
+---
+import { ui } from '../i18n/en';
+---
+
+{/* Cloned into every code block of the page. Without JS there is no button to click. */}
+<template id="copy-code">
+    <button
+        type="button"
+        data-copied={ui.article.copied}
+        class="absolute top-2 right-2 cursor-pointer rounded border border-line bg-canvas px-2 py-1 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+    >
+        <span aria-live="polite">{ui.article.copy}</span>
+    </button>
+</template>
+
+<script>
+    const template = document.querySelector<HTMLTemplateElement>('#copy-code');
+
+    // The clipboard needs a secure context: HTTPS or localhost.
+    if (template && navigator.clipboard) {
+        for (const pre of document.querySelectorAll<HTMLPreElement>('pre.astro-code')) {
+            const button = template.content.querySelector('button')!.cloneNode(true);
+
+            if (!(button instanceof HTMLButtonElement)) continue;
+
+            // The button sits outside the scrolling block, so it stays in the corner.
+            const frame = document.createElement('div');
+            frame.className = 'relative';
+            pre.replaceWith(frame);
+            frame.append(pre, button);
+
+            const label = button.querySelector('span')!;
+            const text = label.textContent;
+
+            button.addEventListener('click', async () => {
+                await navigator.clipboard.writeText(pre.textContent ?? '');
+                label.textContent = button.dataset.copied ?? text;
+                setTimeout(() => (label.textContent = text), 2000);
+            });
+        }
+    }
+</script>
