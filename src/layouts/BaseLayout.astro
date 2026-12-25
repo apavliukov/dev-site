@@ -88,6 +88,16 @@ const ogImageUrl = new URL(ogImage, Astro.site);
         />
         <Font cssVariable="--font-jetbrains-mono" />
         <slot name="head" />
+        {/* Umami: no cookies, stores nothing. `data-domains` keeps `pnpm preview` out of the data. */}
+        {import.meta.env.PROD && (
+            <script
+                is:inline
+                defer
+                src="https://cloud.umami.is/script.js"
+                data-website-id={site.umamiWebsiteId}
+                data-domains={site.domain}
+            />
+        )}
     </head>
     <body>
         {/* The home page has all of its links in the content. */}

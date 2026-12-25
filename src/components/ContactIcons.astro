@@ -4,7 +4,7 @@ import FiverrIcon from '../icons/fiverr.svg';
 import GithubIcon from '../icons/github.svg';
 import LinkedinIcon from '../icons/linkedin.svg';
 import MailIcon from '../icons/mail.svg';
-import { contacts } from '../lib/contacts';
+import { contactEvent, contacts } from '../lib/contacts';
 
 const icons = { email: MailIcon, linkedin: LinkedinIcon, github: GithubIcon, fiverr: FiverrIcon };
 ---
@@ -17,6 +17,7 @@ const icons = { email: MailIcon, linkedin: LinkedinIcon, github: GithubIcon, fiv
             <li>
                 <a
                     href={contact.href}
+                    {...contactEvent(contact.id, 'icons')}
                     aria-label={
                         contact.external ? `${contact.label} (${ui.contact.newTab})` : contact.label
                     }

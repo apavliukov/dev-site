@@ -109,7 +109,7 @@
 
     /*
      * The sound page of the 3D city, on that page's own background colours. The heights
-     * are a fallback until the page reports its own (EmbedHeight.astro); at 620px and below it
+     * are a fallback until the page reports its own (Embed.astro); at 620px and below it
      * turns into one column.
      */
     .prose .embed {

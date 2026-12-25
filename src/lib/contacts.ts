@@ -3,6 +3,13 @@ import { ui } from '../i18n/en';
 
 export type ContactId = 'email' | 'linkedin' | 'github' | 'fiverr';
 
+/** Umami counts clicks on a contact link by these attributes. */
+export const contactEvent = (channel: ContactId, place: 'icons' | 'contact' | 'offer') => ({
+    'data-umami-event': 'contact',
+    'data-umami-event-channel': channel,
+    'data-umami-event-place': place,
+});
+
 /** Contact channels in display order; `external` links open in a new tab. */
 export const contacts: {
     id: ContactId;

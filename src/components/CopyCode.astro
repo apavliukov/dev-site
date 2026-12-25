@@ -23,6 +23,10 @@ import { ui } from '../i18n/en';
 
             if (!(button instanceof HTMLButtonElement)) continue;
 
+            // Umami counts clicks by these attributes; the language tells a prompt from a script.
+            button.dataset.umamiEvent = 'copy-code';
+            button.setAttribute('data-umami-event-language', pre.dataset.language ?? '');
+
             // The button sits outside the scrolling block, so it stays in the corner.
             const frame = document.createElement('div');
             frame.className = 'relative';

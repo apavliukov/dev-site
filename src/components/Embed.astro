@@ -3,6 +3,9 @@
  * Fits the frame in an `.embed` block to its content. A page from another origin cannot be
  * measured, so the sound page of the 3D city reports its own height. Until it does, and without
  * JS, the heights in global.css apply.
+ *
+ * Clicks inside the frame are invisible here too, but the first one moves the focus into it:
+ * that is one `embed-interact` event for Umami per page view.
  */
 ---
 
@@ -18,5 +21,16 @@
                 frame.style.height = `${Math.min(Math.max(Math.ceil(data.height), 300), 2500)}px`;
             }
         }
+    });
+
+    const seen = new Set<Element>();
+
+    window.addEventListener('blur', () => {
+        const frame = document.activeElement;
+
+        if (!(frame instanceof HTMLIFrameElement) || seen.has(frame)) return;
+
+        seen.add(frame);
+        window.umami?.track('embed-interact', { url: frame.src });
     });
 </script>

@@ -5,3 +5,11 @@
 <div class="prose mt-10 max-w-none prose-zinc dark:prose-invert prose-headings:font-semibold prose-h2:mb-3 prose-h3:mb-2 prose-a:text-accent prose-a:decoration-accent/35 prose-a:underline-offset-4 prose-a:transition-colors prose-a:hover:decoration-accent prose-code:font-normal prose-code:before:content-none prose-code:after:content-none prose-img:w-full">
     <slot />
 </div>
+
+<script>
+    // Markdown links cannot carry the attributes Umami counts clicks by.
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.prose a[href^="http"]')) {
+        link.dataset.umamiEvent = 'outbound-link';
+        link.setAttribute('data-umami-event-url', link.href);
+    }
+</script>

@@ -3,13 +3,14 @@ import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 
 import Author from '../../components/Author.astro';
-import EmbedHeight from '../../components/EmbedHeight.astro';
+import Embed from '../../components/Embed.astro';
 import Prose from '../../components/Prose.astro';
 import StackTags from '../../components/StackTags.astro';
 import ZoomableImage from '../../components/ZoomableImage.astro';
 import { site } from '../../config/site';
 import { ui } from '../../i18n/en';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { contactEvent } from '../../lib/contacts';
 import { getProjects } from '../../lib/projects';
 import { projectGraph } from '../../lib/structured-data';
 
@@ -78,7 +79,7 @@ const { Content } = await render(project);
         <Prose>
             <Content />
         </Prose>
-        {project.body?.includes('class="embed"') && <EmbedHeight />}
+        {project.body?.includes('class="embed"') && <Embed />}
 
         {screenshot && (
             <ZoomableImage
@@ -107,7 +108,13 @@ const { Content } = await render(project);
                 <ul class="mt-4 grid gap-2">
                     {links.map((link) => (
                         <li>
-                            <a href={link.href}>{link.label}</a>
+                            <a
+                                href={link.href}
+                                data-umami-event="outbound-link"
+                                data-umami-event-url={link.href}
+                            >
+                                {link.label}
+                            </a>
                         </li>
                     ))}
                 </ul>
@@ -126,6 +133,7 @@ const { Content } = await render(project);
                 <p class="mt-4">
                     <a
                         href={offer}
+                        {...contactEvent('fiverr', 'offer')}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${ui.project.offer.order} (${ui.contact.newTab})`}
@@ -136,7 +144,9 @@ const { Content } = await render(project);
                     <span class="text-muted">
                         {' '}
                         {ui.project.offer.or}{' '}
-                        <a href={`mailto:${site.email}`}>{ui.project.offer.email}</a>
+                        <a href={`mailto:${site.email}`} {...contactEvent('email', 'offer')}>
+                            {ui.project.offer.email}
+                        </a>
                     </span>
                 </p>
             </aside>

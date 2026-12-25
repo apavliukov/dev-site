@@ -1,7 +1,7 @@
 ---
 import Section from '../Section.astro';
 import { ui } from '../../i18n/en';
-import { contacts } from '../../lib/contacts';
+import { contactEvent, contacts } from '../../lib/contacts';
 ---
 
 <Section id="contact" title={ui.contact.title}>
@@ -12,6 +12,7 @@ import { contacts } from '../../lib/contacts';
                 <dd>
                     <a
                         href={contact.href}
+                        {...contactEvent(contact.id, 'contact')}
                         {...(contact.external && { target: '_blank', rel: 'noopener noreferrer' })}
                     >
                         {contact.text}
