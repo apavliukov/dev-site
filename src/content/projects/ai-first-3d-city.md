@@ -15,6 +15,7 @@ role: Own project
 period: December 2026
 order: 1
 published: 2026-12-22
+updated: 2026-12-25
 cover: ../../assets/work/subotica/cover-noon.jpg
 coverDark: ../../assets/work/subotica/cover-dusk.jpg
 coverAlt: 'Subotica City Hall in the 3D walk: a red facade with a patterned roof and a tall clock tower, seen across a lawn, with the Blue Fountain on the right.'
@@ -51,6 +52,14 @@ Reading the code would not have saved me: I did not know the libraries. I needed
 - **Acceptance on foot.** I found many mistakes in screenshots and while walking the scene. An agent put the theater's columned entrance in the wrong place, although the map outline was correct. I took more photos on site, and we corrected it over several rounds.
 - **A refactor I asked for.** Once the scene worked, I had the code split into modules, with linting and type checks. A hash of every mesh shows whether the scene changed.
 - **Measure, then fix.** On my stronger laptop full screen dropped to 40–50 FPS, so I asked for a way to profile the public site. The agent built a hidden profiler: a fixed automatic walk that records every frame. I ran it and handed over the report. The evening effects drew too many pixels; the fix limits them in motion. The same walk went from 43–44 to 59–60 FPS at golden hour and dusk.
+
+- **A test bench for the ear.** No automated test can say that a fountain is too loud. So the sound has a page of its own: a map where I move the listener, hear each source and see how far it carries. It runs the same sound code as the walk. After listening, I had the two big fountains carry one and a half times farther, and the Blue Fountain made almost three times quieter.
+
+<div class="embed">
+    <iframe src="https://subotica.pavliukov.com/sound" title="Sound map of the square: move the listener and hear the fountains, the clock bell, birds and footsteps" loading="lazy"></iframe>
+</div>
+
+_The sound test page. Turn the sound on and drag the dot, or [open it on its own](https://subotica.pavliukov.com/sound). The browser synthesizes every sound; there are no audio files._
 
 ![The Vojnich palace twice: my photo of its red facade with a corner bay and a balcony, and the finished 3D model with the same bay, balcony and arches.](../../assets/work/subotica/vojnich-photo-model.webp)
 

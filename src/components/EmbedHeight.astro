@@ -1,0 +1,22 @@
+---
+/**
+ * Fits the frame in an `.embed` block to its content. A page from another origin cannot be
+ * measured, so the sound page of the 3D city reports its own height. Until it does, and without
+ * JS, the heights in global.css apply.
+ */
+---
+
+<script>
+    const frames = document.querySelectorAll<HTMLIFrameElement>('.embed iframe');
+
+    window.addEventListener('message', ({ source, origin, data }) => {
+        if (data?.type !== 'subotica-sound:height' || !Number.isFinite(data.height)) return;
+
+        for (const frame of frames) {
+            if (frame.contentWindow === source && new URL(frame.src).origin === origin) {
+                // The limits only guard against a broken value.
+                frame.style.height = `${Math.min(Math.max(Math.ceil(data.height), 300), 2500)}px`;
+            }
+        }
+    });
+</script>

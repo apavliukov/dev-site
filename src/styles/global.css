@@ -107,6 +107,31 @@
         }
     }
 
+    /*
+     * The sound page of the 3D city, on that page's own background colours. The heights
+     * are a fallback until the page reports its own (EmbedHeight.astro); at 620px and below it
+     * turns into one column.
+     */
+    .prose .embed {
+        @apply mt-8 overflow-hidden rounded-lg border border-line p-3;
+        container-type: inline-size;
+        background-color: light-dark(#f7f4ed, #14201f);
+        color-scheme: light dark;
+
+        & iframe {
+            @apply block w-full border-0;
+            height: 730px;
+
+            @container (max-width: 620px) {
+                height: 1245px;
+            }
+        }
+
+        & + p {
+            margin-top: 0.5rem;
+        }
+    }
+
     .prose p:has(> img:only-child):has(+ p > em:only-child) {
         margin-bottom: 0;
 

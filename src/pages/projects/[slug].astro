@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 
 import Author from '../../components/Author.astro';
+import EmbedHeight from '../../components/EmbedHeight.astro';
 import Prose from '../../components/Prose.astro';
 import StackTags from '../../components/StackTags.astro';
 import ZoomableImage from '../../components/ZoomableImage.astro';
@@ -84,6 +85,7 @@ const { Content } = await render(project);
         <Prose>
             <Content />
         </Prose>
+        {project.body?.includes('class="embed"') && <EmbedHeight />}
 
         {screenshot && (
             <ZoomableImage
