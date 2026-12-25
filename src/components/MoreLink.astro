@@ -1,0 +1,14 @@
+---
+/** Ends a section of the home page: a link to the full list. */
+interface Props {
+    href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<p class="mt-6">
+    <a href={href} class="font-mono text-sm">
+        <slot /> →
+    </a>
+</p>

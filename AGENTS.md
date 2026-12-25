@@ -1,13 +1,14 @@
 # A personal developer site
 
-Personal site of Aleksandr Pavliukov, Senior Backend Engineer. One-page portfolio plus a page per case study. Its job: give direct clients and recruiters a link that shows what I build and how to reach me.
+Personal site of Aleksandr Pavliukov, Senior Backend Engineer. A home page, a projects section with a page per case study, and an articles section. Its job: give direct clients and recruiters a link that shows what I build and how to reach me.
 
 ## Stack and constraints
 
 - Astro (latest), static output only, no SSR adapter.
 - Deploy: Cloudflare Workers with static assets (Workers Builds from GitHub; Cloudflare calls Pages legacy). `wrangler.jsonc` publishes `dist` with no Worker script and serves `404.html` with a 404 status for unknown paths; `public/_headers` applies as on Pages. Build command `pnpm build`, deploy command `pnpm dlx wrangler deploy`, preview command `pnpm dlx wrangler versions upload`; wrangler is not a project dependency. Domain pavliukov.com (registered at Cloudflare) is a custom domain of the Worker; www redirects to it with a 301 (Redirect Rule), and the workers.dev address and preview URLs are off (`wrangler.jsonc`). Web Analytics uses automatic setup: Cloudflare injects the beacon into HTML for browser requests, so the code has no snippet. Workers Builds runs pnpm through Corepack and takes its version from `packageManager`, Node from `.node-version`: no version variables needed. See https://developers.cloudflare.com/workers/ci-cd/builds/build-image/.
 - Styling: Tailwind v4 via `@tailwindcss/vite` (config lives in `src/styles/global.css`, no JS config), `@tailwindcss/typography` for case study prose. Ship zero or near-zero client JS. No UI framework (React/Vue) unless a component truly needs it.
-- Case studies live in a content collection `src/content/projects/*.md` (schema: title, seoTitle, summary, stack[], role, period, order, published, updated?, cover, coverDark?, coverAlt, screenshot?, ogImage?, links?, offer?). Index page lists them sorted by `order`; `projects/[slug].astro` renders each.
+- Case studies live in a content collection `src/content/projects/*.md` (schema: title, seoTitle, summary, stack[], role, period, order, published, updated?, cover, coverDark?, coverAlt, screenshot?, ogImage?, links?, offer?). `/projects/` lists them all sorted by `order`, the index shows the first 4; `projects/[slug].astro` renders each.
+- Articles live in `src/content/articles/*.md` (schema: title, seoTitle, summary, published?, updated?). Without `published` an article is a draft: only the dev server shows it. Until the first one is published, the build has no `/articles/` page, no header link to it and no block on the index. `/articles/` lists them newest first, 10 per page, with Newer/Older links and no page numbers. `/rss.xml` has articles only, with the summary instead of the full text.
 - Language: English only for now, American spelling (center, color, theater) in all copy. Keep i18n-ready (no hardcoded strings scattered across components) but do not build i18n.
 - Target: Lighthouse 95+ on all four scores, valid semantic HTML, works without JS, good on mobile.
 - SEO basics: per-page title/description (a case's `seoTitle` is its whole `<title>`, about 60 characters, no site name), JSON-LD (`Person` on the index, `Article` and `BreadcrumbList` on cases), `lastmod` in the sitemap from `updated` or `published` (change `updated` only when the content changes), Open Graph image (shared `public/og.png`; a case can set its own with `ogImage`, sources in `scripts/og-*.html`), `sitemap` integration, `robots.txt`, canonical URLs.
@@ -17,16 +18,21 @@ Personal site of Aleksandr Pavliukov, Senior Backend Engineer. One-page portfoli
 
 Clean, technical, calm. Lots of whitespace, one accent colour, good typography (one sans for text, one mono for small labels/stack tags). Light and dark mode via `prefers-color-scheme`. No stock photos, no skill progress bars, no logo walls.
 
-## Page structure (index)
+## Header
 
-No site header, nav or footer: the index is one page, in-page anchors add nothing, and Contact closes the page. The photo stands in for a logo (hero and favicon). Case pages link back to `/#work`; under the summary they show role and period as two plain lines, the cover opens in a lightbox, and there is no "next case" link.
+Every page except the index has the same header (`Header.astro`): my photo on the left, linking home, Projects, Articles and Contact (`/#contact`) on the right, the current section in the accent color. The index has none: its hero has the photo and the contacts, its sections link to all projects and all articles. Not sticky, no burger menu. No footer. It replaces "back" links and visible breadcrumbs: the site has only two levels, so do not add them; `BreadcrumbList` stays in the JSON-LD.
+
+Cases and articles end with the author block (`Author.astro`). Under the summary case pages show role and period as two plain lines, the cover opens in a lightbox, and there is no "next case" link.
+
+## Page structure (index)
 
 1. **Hero**: photo, name, positioning line, contact icons (email, LinkedIn, GitHub, Fiverr) under them with the location beside them as plain text, no icon ("Serbia, CET | Remote": an icon there would look like a fifth link), then one lead paragraph. No buttons: no "Get in touch", no CV download.
    Positioning: not Laravel only: backend, automation and AI development.
 2. **What I do**: three short blocks: Backend & Laravel products; Marketing & integrations (lead flows, CRM, Conversions API); Automation & AI features (LLM features in production code, n8n).
-3. **Selected work**: 6 case cards from the collection (cover, title, one-line outcome, stack tags). The first two span the full width with the cover beside the text, on the right and then on the left; the rest go two per row.
-4. **Stack**: plain grouped list, no ratings. Values come from my CV.
-5. **Contact**: email, LinkedIn, GitHub (github.com/apavliukov), Fiverr (fiverr.com/alexpavliukov). No lead line and no location: the location is in the hero.
+3. **Selected work**: the first 4 case cards by `order` (cover, title, one-line outcome, stack tags) and a link to all projects. The first two span the full width with the cover beside the text, on the right and then on the left; the rest go two per row.
+4. **Latest articles**: up to 3, date and title only, and a link to all articles.
+5. **Stack**: plain grouped list, no ratings. Values come from my CV.
+6. **Contact**: email, LinkedIn, GitHub (github.com/apavliukov), Fiverr (fiverr.com/alexpavliukov). No lead line and no location: the location is in the hero.
 
 No experience timeline: LinkedIn covers it.
 

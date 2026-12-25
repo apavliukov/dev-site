@@ -2,7 +2,7 @@
  * Every user-facing string lives here, so a second language means a second
  * file, not a hunt through components.
  *
- * All copy here is approved, except the strings marked TODO(copy).
+ * All copy here is approved; mark new strings TODO(copy) until they are.
  */
 export const ui = {
     meta: {
@@ -10,6 +10,13 @@ export const ui = {
         description:
             'Senior Backend Engineer. Backend systems, automation and AI features: lead generation, marketing integrations, LLM features in production.',
         ogImageAlt: 'Aleksandr Pavliukov, Senior Backend Engineer: Laravel, automation, AI',
+    },
+    nav: {
+        label: 'Main',
+        skip: 'Skip to content',
+        projects: 'Projects',
+        articles: 'Articles',
+        contact: 'Contact',
     },
     hero: {
         photoAlt: 'Aleksandr Pavliukov',
@@ -37,7 +44,7 @@ export const ui = {
     },
     work: {
         title: 'Selected work',
-        readCase: 'Read the case',
+        all: 'All projects',
         // Shown on a card whose project has an `offer`.
         offer: 'Also available as a Fiverr package',
     },
@@ -115,19 +122,33 @@ export const ui = {
     notFound: {
         title: 'Page not found',
         label: '404',
-        text: 'This page does not exist or has moved. The case studies are all on the home page.',
+        text: 'This page does not exist or has moved.',
         home: 'Back to the home page',
     },
-    // TODO(copy): approve with the first article.
+    projects: {
+        title: 'Projects',
+        description:
+            'Case studies by Aleksandr Pavliukov: lead generation, marketing integrations, AI features, automation and legacy migration.',
+    },
+    articles: {
+        title: 'Articles',
+        latest: 'Latest articles',
+        all: 'All articles',
+        description:
+            'Articles by Aleksandr Pavliukov on backend development, automation and working with AI coding agents.',
+        rss: 'RSS feed',
+        pagination: 'Pages',
+        page: 'page',
+        newer: 'Newer',
+        older: 'Older',
+    },
     article: {
-        back: 'All articles',
         updated: 'updated',
         draft: 'Draft, visible only on the dev server',
         copy: 'Copy',
         copied: 'Copied',
     },
     project: {
-        back: 'All work',
         role: 'Role',
         period: 'Period',
         stack: 'Stack',

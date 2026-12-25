@@ -9,11 +9,13 @@ interface Props {
     project: CollectionEntry<'projects'>;
     /** Full-width card with the image beside the text. */
     featured?: boolean;
+    /** Heading level of the title: one below the heading around the cards. */
+    heading?: 'h2' | 'h3';
     /** Side of the image in a featured card. */
     imageSide?: 'left' | 'right';
 }
 
-const { project, featured = false, imageSide = 'right' } = Astro.props;
+const { project, featured = false, imageSide = 'right', heading: Heading = 'h3' } = Astro.props;
 const { title, summary, stack, period, cover, coverDark, coverAlt, offer } = project.data;
 // A screenshot fills the whole side of the featured card; a diagram must not be cropped.
 const fill = featured && cover.format !== 'svg';
@@ -49,14 +51,14 @@ const fill = featured && cover.format !== 'svg';
     </div>
     <div class="flex flex-1 flex-col p-6">
         <p class="font-mono text-xs text-muted">{period}</p>
-        <h3 class="mt-2 text-lg font-semibold">
+        <Heading class="mt-2 text-lg font-semibold">
             <a
                 href={`/projects/${project.id}/`}
                 class="text-ink no-underline transition-colors group-hover:text-accent after:absolute after:inset-0"
             >
                 {title}
             </a>
-        </h3>
+        </Heading>
         <p class="mt-2 text-muted">{summary}</p>
         {offer && <p class="mt-3 font-mono text-xs text-accent">{ui.work.offer}</p>}
         <div class="mt-auto pt-4">

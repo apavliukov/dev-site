@@ -1,0 +1,63 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+
+import ArticleList from '../../components/ArticleList.astro';
+import { ui } from '../../i18n/en';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArticles } from '../../lib/articles';
+
+export const getStaticPaths = (async ({ paginate }) => {
+    const articles = await getArticles();
+
+    // An empty list would still get a page.
+    if (articles.length === 0) return [];
+
+    return paginate(articles, {
+        pageSize: 10,
+        // The canonical URLs end with a slash; without it every click is a redirect.
+        format: (url) => (url.endsWith('/') ? url : `${url}/`),
+    });
+}) satisfies GetStaticPaths;
+
+interface Props {
+    page: Page<CollectionEntry<'articles'>>;
+}
+
+const { page } = Astro.props;
+const title =
+    page.currentPage === 1
+        ? ui.articles.title
+        : `${ui.articles.title}, ${ui.articles.page} ${page.currentPage}`;
+---
+
+<BaseLayout title={title} description={ui.articles.description}>
+    <div class="pt-6 pb-12 sm:pt-12">
+        <div class="flex items-baseline justify-between gap-4">
+            <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+            <a href="/rss.xml" class="shrink-0 font-mono text-sm">
+                {ui.articles.rss}
+            </a>
+        </div>
+        <div class="mt-8">
+            <ArticleList articles={page.data} heading="h2" />
+        </div>
+        {page.lastPage > 1 && (
+            <nav
+                aria-label={ui.articles.pagination}
+                class="mt-12 flex justify-between border-t border-line pt-6 font-mono text-sm"
+            >
+                {page.url.prev && (
+                    <a href={page.url.prev} rel="prev">
+                        ← {ui.articles.newer}
+                    </a>
+                )}
+                {page.url.next && (
+                    <a href={page.url.next} rel="next" class="ml-auto">
+                        {ui.articles.older} →
+                    </a>
+                )}
+            </nav>
+        )}
+    </div>
+</BaseLayout>

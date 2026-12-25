@@ -8,6 +8,7 @@ import Prose from '../../components/Prose.astro';
 import { ui } from '../../i18n/en';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getArticles } from '../../lib/articles';
+import { isoDate, longDate } from '../../lib/dates';
 import { articleGraph } from '../../lib/structured-data';
 
 export async function getStaticPaths() {
@@ -23,9 +24,6 @@ interface Props {
 const { article } = Astro.props;
 const { title, seoTitle, summary, published, updated } = article.data;
 const { Content } = await render(article);
-const iso = (date: Date) => date.toISOString().slice(0, 10);
-const long = (date: Date) =>
-    date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
 <BaseLayout
@@ -41,25 +39,19 @@ const long = (date: Date) =>
         set:html={JSON.stringify(articleGraph(article, Astro.site!))}
     />
     <article class="pt-6 sm:pt-12">
-        <a
-            href="/articles/"
-            class="font-mono text-sm text-muted no-underline hover:text-accent hover:underline"
-        >
-            ← {ui.article.back}
-        </a>
-
-        <header class="mt-4 sm:mt-6">
+        <header>
             <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
             <p class="mt-4 text-xl leading-relaxed text-muted">{summary}</p>
             <p class="mt-5 font-mono text-sm text-muted">
                 {published ? (
-                    <time datetime={iso(published)}>{long(published)}</time>
+                    <time datetime={isoDate(published)}>{longDate(published)}</time>
                 ) : (
                     ui.article.draft
                 )}
                 {published && updated && (
                     <Fragment>
-                        , {ui.article.updated} <time datetime={iso(updated)}>{long(updated)}</time>
+                        , {ui.article.updated}{' '}
+                        <time datetime={isoDate(updated)}>{longDate(updated)}</time>
                     </Fragment>
                 )}
             </p>

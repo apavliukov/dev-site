@@ -1,10 +1,13 @@
 ---
+import MoreLink from '../MoreLink.astro';
 import Section from '../Section.astro';
 import WorkCard from '../WorkCard.astro';
 import { ui } from '../../i18n/en';
 import { getProjects } from '../../lib/projects';
 
-const projects = await getProjects();
+/** The first ones by `order`; the rest are on the projects page. */
+const SHOWN = 4;
+const projects = (await getProjects()).slice(0, SHOWN);
 
 /** The strongest cases span the grid; an even number is left for the rows of two. */
 const FEATURED = 2;
@@ -23,4 +26,5 @@ const FEATURED = 2;
             </li>
         ))}
     </ul>
+    <MoreLink href="/projects/">{ui.work.all}</MoreLink>
 </Section>

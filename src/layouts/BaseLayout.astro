@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 
+import Header from '../components/Header.astro';
 import { site } from '../config/site';
 import { ui } from '../i18n/en';
 import '../styles/global.css';
@@ -71,6 +72,13 @@ const ogImageUrl = new URL(ogImage, Astro.site);
         <meta name="apple-mobile-web-app-title" content="Aleksandr Pavliukov" />
         <link rel="manifest" href="/site.webmanifest" />
 
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title={`${ui.articles.title} — ${site.name}`}
+            href={new URL('/rss.xml', Astro.site)}
+        />
+
         <Font
             cssVariable="--font-inter"
             preload={[
@@ -82,6 +90,8 @@ const ogImageUrl = new URL(ogImage, Astro.site);
         <slot name="head" />
     </head>
     <body>
+        {/* The home page has all of its links in the content. */}
+        {Astro.url.pathname !== '/' && <Header />}
         <main id="main" class="mx-auto w-full max-w-3xl px-6">
             <slot />
         </main>

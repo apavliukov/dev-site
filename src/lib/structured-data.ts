@@ -1,6 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 
 import { site } from '../config/site';
+import { ui } from '../i18n/en';
 
 /** One identity for the person on the home page and the author of every case. */
 export function personRef(base: URL) {
@@ -11,12 +12,18 @@ export function personRef(base: URL) {
 
 /** Structured data of a case page. */
 export function projectGraph({ id, data }: CollectionEntry<'projects'>, base: URL) {
-    return pageGraph(`/projects/${id}/`, { ...data, image: data.ogImage?.src }, base);
+    return pageGraph(
+        '/projects/',
+        ui.projects.title,
+        id,
+        { ...data, image: data.ogImage?.src },
+        base,
+    );
 }
 
 /** Structured data of an article page. */
 export function articleGraph({ id, data }: CollectionEntry<'articles'>, base: URL) {
-    return pageGraph(`/articles/${id}/`, data, base);
+    return pageGraph('/articles/', ui.articles.title, id, data, base);
 }
 
 interface Page {
@@ -27,10 +34,11 @@ interface Page {
     updated?: Date;
 }
 
-/** The article and its place under the home page. */
-function pageGraph(path: string, data: Page, base: URL) {
+/** The article and its place: home page, section, article. */
+function pageGraph(section: string, sectionName: string, id: string, data: Page, base: URL) {
     const author = personRef(base);
-    const url = new URL(path, base).href;
+    const sectionUrl = new URL(section, base).href;
+    const url = `${sectionUrl}${id}/`;
 
     return {
         '@context': 'https://schema.org',
@@ -52,7 +60,8 @@ function pageGraph(path: string, data: Page, base: URL) {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
                     { '@type': 'ListItem', position: 1, name: site.name, item: author.url },
-                    { '@type': 'ListItem', position: 2, name: data.title, item: url },
+                    { '@type': 'ListItem', position: 2, name: sectionName, item: sectionUrl },
+                    { '@type': 'ListItem', position: 3, name: data.title, item: url },
                 ],
             },
         ],

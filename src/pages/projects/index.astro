@@ -1,0 +1,21 @@
+---
+import WorkCard from '../../components/WorkCard.astro';
+import { ui } from '../../i18n/en';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title={ui.projects.title} description={ui.projects.description}>
+    <div class="pt-6 pb-12 sm:pt-12">
+        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{ui.projects.title}</h1>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+            {projects.map((project) => (
+                <li>
+                    <WorkCard project={project} heading="h2" />
+                </li>
+            ))}
+        </ul>
+    </div>
+</BaseLayout>

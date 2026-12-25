@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import { ui } from '../i18n/en';
+import { isoDate, longDate } from '../lib/dates';
+
+interface Props {
+    articles: CollectionEntry<'articles'>[];
+    /** Heading level of the titles: one below the heading of the page or section around. */
+    heading: 'h2' | 'h3';
+    /** Titles and dates only. */
+    compact?: boolean;
+}
+
+const { articles, heading: Heading, compact = false } = Astro.props;
+---
+
+<ul class:list={['grid', compact ? 'gap-5' : 'gap-10']}>
+    {articles.map(({ id, data }) => (
+        <li>
+            <p class="font-mono text-xs text-muted">
+                {data.published ? (
+                    <time datetime={isoDate(data.published)}>{longDate(data.published)}</time>
+                ) : (
+                    ui.article.draft
+                )}
+            </p>
+            <Heading class:list={['mt-1 font-semibold', !compact && 'text-lg']}>
+                <a href={`/articles/${id}/`} class="text-ink no-underline hover:text-accent">
+                    {data.title}
+                </a>
+            </Heading>
+            {!compact && <p class="mt-2 text-muted">{data.summary}</p>}
+        </li>
+    ))}
+</ul>

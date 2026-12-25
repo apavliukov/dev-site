@@ -8,11 +8,11 @@ import tailwindcss from '@tailwindcss/vite';
 
 /**
  * Last content change of a case or an article, from its frontmatter: the config cannot read the
- * content collection. Undefined for other pages: no date is better than the build date.
+ * content collection. Undefined for other pages, such as `/articles/2/`: no date is better than the build date.
  * @param {string} url
  */
 function lastmod(url) {
-    const slug = new URL(url).pathname.match(/^\/((?:projects|articles)\/[^/]+)\/$/)?.[1];
+    const slug = new URL(url).pathname.match(/^\/((?:projects|articles)\/(?!\d+\/)[^/]+)\/$/)?.[1];
 
     if (!slug) return undefined;
 

@@ -1,0 +1,17 @@
+---
+import ArticleList from '../ArticleList.astro';
+import MoreLink from '../MoreLink.astro';
+import Section from '../Section.astro';
+import { ui } from '../../i18n/en';
+import { getArticles } from '../../lib/articles';
+
+const LATEST = 3;
+const articles = await getArticles();
+---
+
+{articles.length > 0 && (
+    <Section id="articles" title={ui.articles.latest}>
+        <ArticleList articles={articles.slice(0, LATEST)} heading="h3" compact />
+        <MoreLink href="/articles/">{ui.articles.all}</MoreLink>
+    </Section>
+)}
