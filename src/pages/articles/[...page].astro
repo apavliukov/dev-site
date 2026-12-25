@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 
 import ArticleList from '../../components/ArticleList.astro';
 import { ui } from '../../i18n/en';
+import RssIcon from '../../icons/rss.svg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getArticles } from '../../lib/articles';
 
@@ -33,10 +34,15 @@ const title =
 
 <BaseLayout title={title} description={ui.articles.description}>
     <div class="pt-6 pb-12 sm:pt-12">
-        <div class="flex items-baseline justify-between gap-4">
+        <div class="flex items-center gap-2">
             <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-            <a href="/rss.xml" class="shrink-0 font-mono text-sm">
-                {ui.articles.rss}
+            {/* The same style as in ContactIcons.astro. */}
+            <a
+                href="/rss.xml"
+                aria-label={ui.articles.rss}
+                class="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted no-underline hover:text-accent"
+            >
+                <RssIcon width={20} height={20} aria-hidden="true" />
             </a>
         </div>
         <div class="mt-8">
