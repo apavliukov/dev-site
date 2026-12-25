@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 
+import Prose from '../../components/Prose.astro';
 import StackTags from '../../components/StackTags.astro';
 import ZoomableImage from '../../components/ZoomableImage.astro';
 import { site } from '../../config/site';
@@ -79,9 +80,9 @@ const { Content } = await render(project);
             loading="eager"
         />
 
-        <div class="prose mt-10 max-w-none prose-zinc dark:prose-invert prose-headings:font-semibold prose-h2:mb-3 prose-h3:mb-2 prose-a:text-accent prose-a:decoration-accent/35 prose-a:underline-offset-4 prose-a:transition-colors hover:prose-a:decoration-accent prose-code:font-normal prose-code:before:content-none prose-code:after:content-none prose-img:w-full">
+        <Prose>
             <Content />
-        </div>
+        </Prose>
 
         {screenshot && (
             <ZoomableImage
