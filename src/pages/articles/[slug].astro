@@ -7,7 +7,7 @@ import CopyCode from '../../components/CopyCode.astro';
 import Prose from '../../components/Prose.astro';
 import { ui } from '../../i18n/en';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getArticles } from '../../lib/articles';
+import { articleImage, getArticles } from '../../lib/articles';
 import { isoDate, longDate } from '../../lib/dates';
 import { articleGraph } from '../../lib/structured-data';
 
@@ -23,6 +23,7 @@ interface Props {
 
 const { article } = Astro.props;
 const { title, seoTitle, summary, published, updated } = article.data;
+const image = articleImage(article);
 const { Content } = await render(article);
 ---
 
@@ -31,12 +32,14 @@ const { Content } = await render(article);
     seoTitle={seoTitle}
     description={summary}
     ogType="article"
+    ogImage={image}
+    ogImageAlt={image && title}
     noindex={!published}
 >
     <script
         slot="head"
         type="application/ld+json"
-        set:html={JSON.stringify(articleGraph(article, Astro.site!))}
+        set:html={JSON.stringify(articleGraph(article, image, Astro.site!))}
     />
     <article class="pt-6 sm:pt-12">
         <header>

@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+    Template of the article social images (1200×630), see og-article.mjs. The title comes in the
+    `title` query parameter. Colours from src/styles/global.css; fonts from Astro's font cache.
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            @font-face {
+                font-family: 'Inter';
+                font-weight: 400;
+                src: url('../.astro/fonts/font-inter-400-normal-latin-af25a505b18c9b50.woff2');
+            }
+            @font-face {
+                font-family: 'Inter';
+                font-weight: 600;
+                src: url('../.astro/fonts/font-inter-600-normal-latin-0a9ea18affd31d2d.woff2');
+            }
+            @font-face {
+                font-family: 'JetBrains Mono';
+                font-weight: 400;
+                src: url('../.astro/fonts/font-jetbrains-mono-400-normal-latin-1beefd725b2d99eb.woff2');
+            }
+            * {
+                margin: 0;
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                width: 1200px;
+                height: 630px;
+                overflow: hidden;
+                background: #fff; /* canvas */
+                color: #18181b; /* ink: zinc-900 */
+                font-family: 'Inter', sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+            .card {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                height: 100%;
+                padding: 72px 80px 56px;
+                border-bottom: 12px solid #0f766e; /* accent: teal-700 */
+            }
+            h1 {
+                font-weight: 600;
+                letter-spacing: -0.025em;
+                line-height: 1.12;
+                text-wrap: balance;
+                overflow-wrap: break-word;
+            }
+            footer {
+                display: flex;
+                align-items: center;
+                gap: 24px;
+            }
+            img {
+                width: 88px;
+                height: 88px;
+                border-radius: 50%;
+                box-shadow: 0 0 0 1px #e4e4e7; /* line: zinc-200 */
+            }
+            .name {
+                font-size: 32px;
+                font-weight: 600;
+            }
+            .domain {
+                margin-left: auto;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 27px;
+                color: #0f766e;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <h1></h1>
+            <footer>
+                <img src="../src/assets/avatar.jpg" alt="" />
+                <p class="name">Aleksandr Pavliukov</p>
+                <p class="domain">pavliukov.com</p>
+            </footer>
+        </div>
+        <script>
+            const MAX_LINES = 4;
+            const LINE_HEIGHT = 1.12;
+            const heading = document.querySelector('h1');
+            heading.textContent = new URLSearchParams(location.search).get('title');
+
+            // The largest size at which the title takes no more than MAX_LINES lines.
+            document.fonts.load('600 80px Inter').then(() => {
+                for (let size = 84; size >= 40; size -= 2) {
+                    heading.style.fontSize = `${size}px`;
+                    if (heading.offsetHeight <= Math.ceil(size * LINE_HEIGHT * MAX_LINES)) break;
+                }
+            });
+        </script>
+    </body>
+</html>

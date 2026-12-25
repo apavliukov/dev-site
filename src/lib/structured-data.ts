@@ -22,8 +22,12 @@ export function projectGraph({ id, data }: CollectionEntry<'projects'>, base: UR
 }
 
 /** Structured data of an article page. */
-export function articleGraph({ id, data }: CollectionEntry<'articles'>, base: URL) {
-    return pageGraph('/articles/', ui.articles.title, id, data, base);
+export function articleGraph(
+    { id, data }: CollectionEntry<'articles'>,
+    image: string | undefined,
+    base: URL,
+) {
+    return pageGraph('/articles/', ui.articles.title, id, { ...data, image }, base);
 }
 
 interface Page {
