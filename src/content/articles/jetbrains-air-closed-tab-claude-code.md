@@ -1,8 +1,8 @@
 ---
-# TODO(copy): draft, not approved.
 title: Closing a JetBrains Air tab doesn't stop the Claude Code session
 seoTitle: Claude Code keeps running after closing a JetBrains Air tab
 summary: Close a JetBrains Air tab with the X, and Claude Code keeps running in the background with its MCP servers. What that costs in memory, and how to stop it.
+published: 2026-12-25
 ---
 
 <aside>
