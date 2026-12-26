@@ -22,7 +22,7 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const { title, seoTitle, summary, published, updated } = article.data;
+const { title, seoTitle, summary, published } = article.data;
 const image = articleImage(article);
 const { Content } = await render(article);
 ---
@@ -50,12 +50,6 @@ const { Content } = await render(article);
                     <time datetime={isoDate(published)}>{longDate(published)}</time>
                 ) : (
                     ui.article.draft
-                )}
-                {published && updated && (
-                    <Fragment>
-                        , {ui.article.updated}{' '}
-                        <time datetime={isoDate(updated)}>{longDate(updated)}</time>
-                    </Fragment>
                 )}
             </p>
         </header>

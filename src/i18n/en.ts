@@ -144,7 +144,6 @@ export const ui = {
         older: 'Older',
     },
     article: {
-        updated: 'updated',
         draft: 'Draft, visible only on the dev server',
         copy: 'Copy',
         copied: 'Copied',
