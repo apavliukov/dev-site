@@ -1,7 +1,7 @@
 ---
 title: AI features in SaaS products
 seoTitle: 'AI Features in Laravel SaaS: Model Choice and Cost Control'
-summary: LLM features in a hiring platform and a review service, on a shared AI layer that picks a model per task and records the cost of every call.
+summary: LLM features in a hiring platform and a review service. A shared package on the Laravel AI SDK picks a model per task and records the cost of every call.
 stack:
     - Laravel
     - PHP
@@ -15,6 +15,7 @@ role: Senior developer
 period: 2025 — 2026
 order: 4
 published: 2026-12-10
+updated: 2026-12-26
 cover: ../../assets/diagrams/ai-features.svg
 coverAlt: 'SaaS products send requests to a shared layer, laravel-ai-core, which picks the model per task, queues the call and records its cost; it calls OpenAI for generation and TypeSafe Jev for classification. A blind model bench decides which model serves each task, and every result goes through human review before it reaches the product.'
 links:

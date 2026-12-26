@@ -127,8 +127,9 @@ export const ui = {
     },
     projects: {
         title: 'Projects',
+        seoTitle: 'Backend, Laravel & AI Projects — Aleksandr Pavliukov',
         description:
-            'Case studies by Aleksandr Pavliukov: lead generation, marketing integrations, AI features, automation and legacy migration.',
+            'Case studies by a senior backend engineer: Laravel platforms, CRM and ad integrations, n8n automation, AI features in SaaS and legacy PHP migration.',
     },
     articles: {
         title: 'Articles',

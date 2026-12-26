@@ -1,7 +1,7 @@
 ---
 title: AI config modes for a Shopify bundle app
-seoTitle: 'Shopify Bundle App: Setup by Form, Wizard or AI Chat'
-summary: One configuration schema, three ways to fill it — a wizard, an AI chat or a form — and nothing reaches the store before it passes validation.
+seoTitle: 'Building AI Setup for a Shopify App: Form, Wizard and Chat'
+summary: A Shopify app where merchants set up a bundle by form, wizard or AI chat. All three fill one schema, and nothing is saved before it passes validation.
 stack:
     - Shopify apps
     - Shopify Functions
@@ -15,6 +15,7 @@ role: Senior developer
 period: '2026'
 order: 5
 published: 2026-12-10
+updated: 2026-12-26
 cover: ../../assets/diagrams/shopify-config-modes.svg
 coverAlt: 'A form, a step-by-step wizard and an AI chat all write one bundle schema. Every change passes validation, a schema check and a dry run of the checkout function, then a review of the changes before it is saved to the Shopify store.'
 ---

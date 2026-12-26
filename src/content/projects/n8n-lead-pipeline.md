@@ -1,7 +1,7 @@
 ---
 title: n8n lead pipeline
 seoTitle: 'n8n Lead Pipeline: HubSpot Deduplication and Retries'
-summary: The production lead platform, ported to self-hosted n8n — idempotent intake, duplicate checks in HubSpot, an AI spam check and retries, all tested in CI.
+summary: 'Lead automation in self-hosted n8n: landing-page orders become HubSpot deals, with duplicate checks, an AI spam check and retries, all tested in CI.'
 stack:
     - n8n
     - PostgreSQL
@@ -15,6 +15,7 @@ role: Own project
 period: '2026'
 order: 3
 published: 2026-12-10
+updated: 2026-12-26
 cover: ../../assets/diagrams/n8n-pipeline.svg
 coverAlt: 'The pipeline as n8n nodes: webhook, validation, duplicate check in HubSpot and an AI spam check with TypeSafe Jev, then the HubSpot deal, the order email, the Meta event and done. Failed steps are retried after 15 minutes, 1, 3, 12 and 24 hours, then a Telegram alert goes out.'
 screenshot:

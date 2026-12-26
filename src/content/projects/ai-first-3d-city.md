@@ -1,6 +1,6 @@
 ---
 title: 'AI-first development: Subotica in 3D, built with coding agents'
-seoTitle: 'Subotica in 3D: A City Center Built with AI Coding Agents'
+seoTitle: 'Built with AI Coding Agents: Subotica City Center in 3D'
 summary: The center of Subotica, Serbia, as a 3D walk in the browser. Coding agents wrote the code; I set the tasks, collected the evidence and checked the result.
 stack:
     - OpenAI Codex
