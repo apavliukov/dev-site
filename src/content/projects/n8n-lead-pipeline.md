@@ -18,6 +18,9 @@ published: 2026-12-10
 updated: 2026-12-26
 cover: ../../assets/diagrams/n8n-pipeline.svg
 coverAlt: 'The pipeline as n8n nodes: webhook, validation, duplicate check in HubSpot and an AI spam check with TypeSafe Jev, then the HubSpot deal, the order email, the Meta event and done. Failed steps are retried after 15 minutes, 1, 3, 12 and 24 hours, then a Telegram alert goes out.'
+ogImage:
+    src: /og/n8n-lead-pipeline.png
+    alt: 'The title "n8n lead pipeline" beside a diagram of the pipeline from the webhook through HubSpot and the AI spam check to the Meta event.'
 screenshot:
     src: ../../assets/work/n8n-canvas-light.png
     dark: ../../assets/work/n8n-canvas-dark.png

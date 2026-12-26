@@ -18,6 +18,9 @@ published: 2026-12-10
 updated: 2026-12-26
 cover: ../../assets/diagrams/ai-features.svg
 coverAlt: 'SaaS products send requests to a shared layer, laravel-ai-core, which picks the model per task, queues the call and records its cost; it calls OpenAI for generation and TypeSafe Jev for classification. A blind model bench decides which model serves each task, and every result goes through human review before it reaches the product.'
+ogImage:
+    src: /og/ai-features-saas.png
+    alt: 'The title "AI features in SaaS products" beside a diagram of SaaS products calling AI models through one shared layer.'
 links:
     - label: laravel-ai-core on GitHub
       href: https://github.com/apavliukov/laravel-ai-core

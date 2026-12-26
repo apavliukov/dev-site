@@ -22,6 +22,9 @@ published: 2026-12-10
 updated: 2026-12-26
 cover: ../../assets/diagrams/lead-generation.svg
 coverAlt: 'Order flow: landing pages post to one intake with duplicate rules, then a delivery queue sends each order to Pipedrive, Meta Conversions API, TikTok Events API and SendGrid, recording a receipt for each delivery. An hourly reconciler puts orders with a missing receipt back into the queue.'
+ogImage:
+    src: /og/lead-generation-platform.png
+    alt: 'The title "Lead-generation platform" beside a diagram of orders going from landing pages through one intake to the CRM, ad platforms and email.'
 ---
 
 ## Context

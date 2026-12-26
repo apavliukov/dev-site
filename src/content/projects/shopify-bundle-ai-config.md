@@ -18,6 +18,9 @@ published: 2026-12-10
 updated: 2026-12-26
 cover: ../../assets/diagrams/shopify-config-modes.svg
 coverAlt: 'A form, a step-by-step wizard and an AI chat all write one bundle schema. Every change passes validation, a schema check and a dry run of the checkout function, then a review of the changes before it is saved to the Shopify store.'
+ogImage:
+    src: /og/shopify-bundle-ai-config.png
+    alt: 'The title "AI config modes for a Shopify bundle app" beside a diagram of a form, a wizard and an AI chat writing one bundle schema.'
 ---
 
 ## Context

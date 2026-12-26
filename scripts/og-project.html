@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+    Template of the case social images (1200×630), see og-page.mjs. The title and the cover
+    diagram come in the `title` and `cover` query parameters. Colours from src/styles/global.css;
+    fonts from Astro's font cache.
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            @font-face {
+                font-family: 'Inter';
+                font-weight: 400;
+                src: url('../.astro/fonts/font-inter-400-normal-latin-af25a505b18c9b50.woff2');
+            }
+            @font-face {
+                font-family: 'Inter';
+                font-weight: 600;
+                src: url('../.astro/fonts/font-inter-600-normal-latin-0a9ea18affd31d2d.woff2');
+            }
+            @font-face {
+                font-family: 'JetBrains Mono';
+                font-weight: 400;
+                src: url('../.astro/fonts/font-jetbrains-mono-400-normal-latin-1beefd725b2d99eb.woff2');
+            }
+            * {
+                margin: 0;
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                width: 1200px;
+                height: 630px;
+                overflow: hidden;
+                background: #fff; /* canvas */
+                color: #18181b; /* ink: zinc-900 */
+                font-family: 'Inter', sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+            .card {
+                display: flex;
+                align-items: stretch;
+                gap: 36px;
+                height: 100%;
+                padding: 88px 40px;
+                border-bottom: 12px solid #0f766e; /* accent: teal-700 */
+            }
+            .text {
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+                justify-content: space-between;
+                min-width: 0;
+            }
+            h1 {
+                font-size: 42px;
+                font-weight: 600;
+                letter-spacing: -0.025em;
+                line-height: 1.15;
+            }
+            .name {
+                font-size: 26px;
+                font-weight: 600;
+            }
+            .domain {
+                margin-top: 6px;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 22px;
+                color: #0f766e;
+            }
+            img {
+                flex: none;
+                align-self: center;
+                width: 780px;
+                border: 1px solid #e4e4e7; /* line: zinc-200 */
+                border-radius: 8px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <div class="text">
+                <h1></h1>
+                <footer>
+                    <p class="name">Aleksandr Pavliukov</p>
+                    <p class="domain">pavliukov.com</p>
+                </footer>
+            </div>
+            <img alt="" />
+        </div>
+        <script>
+            const params = new URLSearchParams(location.search);
+            document.querySelector('h1').textContent = params.get('title');
+            document.querySelector('img').src = params.get('cover');
+        </script>
+    </body>
+</html>

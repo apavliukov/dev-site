@@ -17,6 +17,9 @@ published: 2026-12-10
 updated: 2026-12-26
 cover: ../../assets/diagrams/legacy-crm-sync.svg
 coverAlt: 'The legacy PHP app with its MySQL database and the new Laravel app with its tenant database share one login. The legacy app exchanges events with RabbitMQ in both directions; the sync package handles entity mappings, pivot tables, files and the map of old and new IDs, and writes to the tenant database.'
+ogImage:
+    src: /og/legacy-crm-migration.png
+    alt: 'The title "Legacy CRM → Laravel migration" beside a diagram of two-way sync between the old PHP app and the new Laravel app through RabbitMQ.'
 ---
 
 ## Context
