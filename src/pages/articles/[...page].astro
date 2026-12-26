@@ -34,15 +34,15 @@ const title =
 
 <BaseLayout title={title} description={ui.articles.description}>
     <div class="pt-6 pb-12 sm:pt-12">
-        <div class="flex items-center gap-2">
+        <div class="flex items-baseline gap-2">
             <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-            {/* The same style as in ContactIcons.astro. */}
+            {/* The same style as in ContactIcons.astro; the icon has no margins, so it stands on the baseline. */}
             <a
                 href="/rss.xml"
                 aria-label={ui.articles.rss}
                 class="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted no-underline hover:text-accent"
             >
-                <RssIcon width={20} height={20} aria-hidden="true" />
+                <RssIcon viewBox="3 3 18 18" width={16} height={16} aria-hidden="true" />
             </a>
         </div>
         <div class="mt-8">
