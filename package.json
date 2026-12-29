@@ -18,8 +18,8 @@
     },
     "dependencies": {
         "@astrojs/rss": "^4.0.20",
-        "@astrojs/sitemap": "^3.7.7",
-        "astro": "^7.4.14"
+        "@astrojs/sitemap": "^3.7.8",
+        "astro": "^7.5.3"
     },
     "packageManager": "pnpm@12.28.0",
     "devDependencies": {
@@ -28,8 +28,8 @@
         "@commitlint/config-conventional": "^21.3.0",
         "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
-        "lefthook": "^2.3.2",
-        "prettier": "^3.10.2",
+        "lefthook": "^2.3.3",
+        "prettier": "^3.10.3",
         "prettier-plugin-astro": "^1.1.2",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "tailwindcss": "^4.3.5",
