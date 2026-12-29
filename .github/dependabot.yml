@@ -11,6 +11,11 @@ updates:
     # A week for a broken or hijacked release to be noticed.
     cooldown:
       default-days: 7
+    # `astro check` does not support TypeScript 7 (checked with @astrojs/check 0.9.12). Remove once its
+    # peer dependency allows 7: Cloudflare only runs the build, so such a pull request looks green.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     # One pull request for minor and patch versions, a separate one for each major.
     groups:
       minor-and-patch:
