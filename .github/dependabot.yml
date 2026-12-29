@@ -1,0 +1,22 @@
+# Version updates only. Vulnerability alerts and security updates are switched on in the
+# repository settings and ignore the schedule and the cooldown below.
+version: 2
+updates:
+  - package-ecosystem: npm # covers pnpm
+    directory: /
+    schedule:
+      # Every two weeks: there is no such interval, so the 1st and the 15th.
+      interval: cron
+      cronjob: '0 6 1,15 * *'
+    # A week for a broken or hijacked release to be noticed.
+    cooldown:
+      default-days: 7
+    # One pull request for minor and patch versions, a separate one for each major.
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+      include: scope
