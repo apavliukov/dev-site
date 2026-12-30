@@ -1,0 +1,90 @@
+---
+/**
+ * Opens the images of a `.strips` block (Markdown, styles in global.css) at full size, with a
+ * button for each one: the same view changes in place. The image's title is its button's label.
+ * Without JS the strips are plain images.
+ */
+import { ui } from '../i18n/en';
+import CloseIcon from '../icons/x.svg';
+---
+
+<dialog
+    id="strips-lightbox"
+    class="m-auto max-h-none max-w-none overflow-visible bg-transparent p-0 backdrop:bg-zinc-950/85"
+>
+    <button
+        type="button"
+        data-close
+        aria-label={ui.project.close}
+        class="fixed top-4 right-4 z-10 grid size-10 cursor-pointer place-items-center rounded-md bg-canvas text-ink"
+    >
+        <CloseIcon width={22} height={22} aria-hidden="true" />
+    </button>
+    <div data-choices class="mt-3 flex flex-wrap justify-center gap-2"></div>
+</dialog>
+
+<template id="strips-choice">
+    <button
+        type="button"
+        class="cursor-pointer rounded-md border border-line bg-canvas px-3 py-2 text-sm text-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-canvas"
+    ></button>
+</template>
+
+<script>
+    const dialog = document.querySelector<HTMLDialogElement>('#strips-lightbox')!;
+    const full = document.createElement('img');
+    const choices = dialog.querySelector<HTMLElement>('[data-choices]')!;
+    const template = document.querySelector<HTMLTemplateElement>('#strips-choice')!;
+
+    full.className = 'aspect-video max-h-[82vh] w-[95vw] max-w-[1600px] rounded-lg object-contain';
+    choices.before(full);
+
+    for (const block of document.querySelectorAll<HTMLElement>('.strips')) {
+        const images = [...block.querySelectorAll('img')];
+        let current = 0;
+
+        const show = (index: number) => {
+            current = (index + images.length) % images.length;
+            full.src = images[current].src;
+            full.alt = images[current].alt;
+            [...choices.children].forEach((choice, i) =>
+                choice.setAttribute('aria-pressed', String(i === current)),
+            );
+        };
+
+        const open = (index: number) => {
+            choices.replaceChildren(
+                ...images.map((image, i) => {
+                    const choice = template.content.firstElementChild!.cloneNode() as HTMLElement;
+
+                    choice.textContent = image.title;
+                    choice.addEventListener('click', () => show(i));
+
+                    return choice;
+                }),
+            );
+            show(index);
+            dialog.setAttribute('aria-label', images[index].title);
+            dialog.onkeydown = ({ key }) => {
+                if (key === 'ArrowRight') show(current + 1);
+                if (key === 'ArrowLeft') show(current - 1);
+            };
+            dialog.showModal();
+            (choices.children[index] as HTMLElement).focus();
+        };
+
+        images.forEach((image, index) => {
+            const button = document.createElement('button');
+
+            button.type = 'button';
+            image.replaceWith(button);
+            button.append(image);
+            button.addEventListener('click', () => open(index));
+        });
+    }
+
+    // Anything but the choices closes it: the backdrop, the image or the close button.
+    dialog.addEventListener('click', ({ target }) => {
+        if (!choices.contains(target as Node)) dialog.close();
+    });
+</script>

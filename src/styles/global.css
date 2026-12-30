@@ -108,7 +108,7 @@
     }
 
     /*
-     * The sound page of the 3D city, on that page's own background colours. The heights
+     * A map layer of the 3D city, on that page's own background colours. The heights
      * are a fallback until the page reports its own (Embed.astro); at 620px and below it
      * turns into one column.
      */
@@ -125,6 +125,49 @@
             @container (max-width: 620px) {
                 height: 1245px;
             }
+        }
+
+        & + p {
+            margin-top: 0.5rem;
+        }
+    }
+
+    /*
+     * One view in several strips, each a slice of a full 16:9 image; Strips.astro opens the
+     * whole one. The columns and positions are for the four times of day of the 3D city.
+     */
+    .prose .strips {
+        @apply mt-8;
+
+        & > p {
+            @apply m-0 grid gap-1;
+            grid-template-columns: 440fr 383fr 338fr 388fr;
+            aspect-ratio: 16 / 9;
+        }
+
+        & button {
+            @apply relative block min-w-0 cursor-zoom-in;
+
+            &:focus-visible {
+                z-index: 1;
+            }
+        }
+
+        & img {
+            @apply m-0 h-full w-full min-w-0 object-cover;
+            object-position: var(--strip-x, 0%) 50%;
+        }
+
+        & p > :nth-child(2) {
+            --strip-x: 37.5%;
+        }
+
+        & p > :nth-child(3) {
+            --strip-x: 68%;
+        }
+
+        & p > :nth-child(4) {
+            --strip-x: 100%;
         }
 
         & + p {

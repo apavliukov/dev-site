@@ -6,6 +6,7 @@ import Author from '../../components/Author.astro';
 import Embed from '../../components/Embed.astro';
 import Prose from '../../components/Prose.astro';
 import StackTags from '../../components/StackTags.astro';
+import Strips from '../../components/Strips.astro';
 import ZoomableImage from '../../components/ZoomableImage.astro';
 import { site } from '../../config/site';
 import { ui } from '../../i18n/en';
@@ -80,6 +81,7 @@ const { Content } = await render(project);
             <Content />
         </Prose>
         {project.body?.includes('class="embed"') && <Embed />}
+        {project.body?.includes('class="strips"') && <Strips />}
 
         {screenshot && (
             <ZoomableImage
