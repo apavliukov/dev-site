@@ -44,6 +44,7 @@ const {
     offer,
     demo,
     living,
+    latestArticle,
     published,
     updated = published,
 } = project.data;
@@ -90,7 +91,12 @@ const { Content } = await render(project);
                     <p>{ui.project.living.text}</p>
                     <p class="mt-1">
                         {ui.project.living.updated}:{' '}
-                        <time datetime={isoDate(updated)}>{longDate(updated)}</time>.
+                        <time datetime={isoDate(updated)}>{longDate(updated)}</time>.{' '}
+                        {latestArticle && (
+                            <a href={`/articles/${latestArticle.id}/`}>
+                                {ui.project.living.latest}
+                            </a>
+                        )}
                     </p>
                 </aside>
             )}

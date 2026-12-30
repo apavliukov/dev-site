@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -50,6 +50,8 @@ const projects = defineCollection({
                 .optional(),
             /** The project keeps growing: the page says it is updated, with the last date. */
             living: z.boolean().default(false),
+            /** With `living`: the latest published article on the project's changes. */
+            latestArticle: reference('articles').optional(),
             /** Own social image, 1200×630 in `public/`; the shared one by default. */
             ogImage: z.object({ src: z.string().startsWith('/'), alt: z.string() }).optional(),
             links: z.array(z.object({ label: z.string(), href: z.url() })).optional(),

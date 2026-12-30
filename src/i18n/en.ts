@@ -159,6 +159,7 @@ export const ui = {
         living: {
             text: 'The project keeps growing, and this page is updated with each larger release.',
             updated: 'Last updated',
+            latest: 'What changed in the latest releases',
         },
         // The block at the end of a case with an `offer`. Package details and prices
         // stay on Fiverr, so this text does not need updating when they change.

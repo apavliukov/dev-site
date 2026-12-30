@@ -29,6 +29,7 @@ demo:
     screenshotDark: ../../assets/work/subotica/start-screen-night.jpg
     alt: 'The start screen of the 3D walk: "A walk around City Hall", a choice of noon, golden hour, dusk or night, and the Start walking button, over City Hall and the square.'
 living: true
+latestArticle: subotica-3d-1-2
 links:
     - label: Open the 3D walk
       href: https://subotica.pavliukov.com/
