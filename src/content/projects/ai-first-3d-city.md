@@ -75,7 +75,7 @@ _The theater: columns on the wrong wall, and the entrance where it really is._
 
 ## Result
 
-The first version was public on the day of the first commit. Three days later the walk had 79 buildings, two working fountains, sound and three times of day. A week after that, version 1.1 had a winter square, night with lit windows and a moon, 16 walkers, two cyclists, and pigeons that scatter when you come close. Version 1.2 added detailed park monuments, bearded atlantes over the library door and a car park with ten cars. [How these two releases were built](/articles/subotica-3d-1-2/) is a separate article. It works on phones too: the left thumb walks with an on-screen joystick, the right one looks around. I keep working on it.
+The first version was public on the day of the first commit. Three days later the walk had 79 buildings, two working fountains, sound and three times of day. A week after that, version 1.1 had a winter square, night with lit windows and a moon, 16 walkers, two cyclists, and pigeons that scatter when you come close. Version 1.2 added detailed park monuments, bearded atlantes over the library door and a car park with ten cars. [What changed in these two releases](/articles/subotica-3d-1-2/) is a separate article. It works on phones too: the left thumb walks with an on-screen joystick, the right one looks around. I keep working on it.
 
 ![City Hall at four stages: a plain orange block, first facades and a spire, a detailed tower and roof, and version 1.2 with people on the square.](../../assets/work/subotica/city-hall-stages.webp)
 
