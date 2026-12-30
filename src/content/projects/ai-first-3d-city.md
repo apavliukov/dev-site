@@ -22,6 +22,13 @@ coverAlt: 'Subotica City Hall in the 3D walk: a red facade with a patterned roof
 ogImage:
     src: /og/ai-first-3d-city.jpg
     alt: 'Subotica City Hall in the 3D walk at golden hour, with the title "AI-first development: Subotica in 3D, built with coding agents".'
+demo:
+    label: Open the 3D walk
+    href: https://subotica.pavliukov.com/
+    screenshot: ../../assets/work/subotica/start-screen.jpg
+    screenshotDark: ../../assets/work/subotica/start-screen-night.jpg
+    alt: 'The start screen of the 3D walk: "A walk around City Hall", a choice of noon, golden hour, dusk or night, and the Start walking button, over City Hall and the square.'
+living: true
 links:
     - label: Open the 3D walk
       href: https://subotica.pavliukov.com/

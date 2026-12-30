@@ -1,0 +1,33 @@
+---
+import type { ImageMetadata } from 'astro';
+
+import Cover from './Cover.astro';
+
+/** A screenshot of a live project that opens it, unlike ZoomableImage, which enlarges itself. */
+interface Props {
+    href: string;
+    label: string;
+    screenshot: ImageMetadata;
+    screenshotDark?: ImageMetadata;
+    alt: string;
+}
+
+const { href, label, screenshot, screenshotDark, alt } = Astro.props;
+---
+
+<a
+    href={href}
+    aria-label={label}
+    data-umami-event="outbound-link"
+    data-umami-event-url={href}
+    class="mt-10 block overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-accent"
+>
+    <Cover
+        src={screenshot}
+        dark={screenshotDark}
+        alt={alt}
+        width={720}
+        loading="eager"
+        class="aspect-video w-full object-cover"
+    />
+</a>

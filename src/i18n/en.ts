@@ -155,6 +155,11 @@ export const ui = {
         links: 'Links',
         zoom: 'Show the image in full size',
         close: 'Close',
+        // A case with `living`.
+        living: {
+            text: 'The project keeps growing, and this page is updated with each larger release.',
+            updated: 'Last updated',
+        },
         // The block at the end of a case with an `offer`. Package details and prices
         // stay on Fiverr, so this text does not need updating when they change.
         offer: {

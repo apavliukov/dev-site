@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 
 import Author from '../../components/Author.astro';
+import DemoShot from '../../components/DemoShot.astro';
 import Embed from '../../components/Embed.astro';
 import Prose from '../../components/Prose.astro';
 import StackTags from '../../components/StackTags.astro';
@@ -12,6 +13,7 @@ import { site } from '../../config/site';
 import { ui } from '../../i18n/en';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { contactEvent } from '../../lib/contacts';
+import { isoDate, longDate } from '../../lib/dates';
 import { getProjects } from '../../lib/projects';
 import { projectGraph } from '../../lib/structured-data';
 
@@ -40,6 +42,10 @@ const {
     screenshot,
     ogImage,
     offer,
+    demo,
+    living,
+    published,
+    updated = published,
 } = project.data;
 const { Content } = await render(project);
 ---
@@ -61,21 +67,46 @@ const { Content } = await render(project);
         <header>
             <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
             <p class="mt-4 text-xl leading-relaxed text-muted">{summary}</p>
+            {demo && (
+                <p class="mt-5">
+                    <a
+                        href={demo.href}
+                        data-umami-event="outbound-link"
+                        data-umami-event-url={demo.href}
+                        class="inline-block rounded-md bg-accent px-5 py-2.5 font-semibold text-canvas no-underline transition-opacity hover:opacity-85"
+                    >
+                        {demo.label} →
+                    </a>
+                </p>
+            )}
             <dl class="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
                 <dt class="font-mono text-sm leading-6 text-muted">{ui.project.role}</dt>
                 <dd>{role}</dd>
                 <dt class="font-mono text-sm leading-6 text-muted">{ui.project.period}</dt>
                 <dd>{period}</dd>
             </dl>
+            {living && (
+                <aside class="mt-6 border-l-2 border-accent/40 pl-4 text-muted">
+                    <p>{ui.project.living.text}</p>
+                    <p class="mt-1">
+                        {ui.project.living.updated}:{' '}
+                        <time datetime={isoDate(updated)}>{longDate(updated)}</time>.
+                    </p>
+                </aside>
+            )}
         </header>
 
-        <ZoomableImage
-            id="cover-lightbox"
-            src={cover}
-            dark={coverDark}
-            alt={coverAlt}
-            loading="eager"
-        />
+        {demo ? (
+            <DemoShot {...demo} />
+        ) : (
+            <ZoomableImage
+                id="cover-lightbox"
+                src={cover}
+                dark={coverDark}
+                alt={coverAlt}
+                loading="eager"
+            />
+        )}
 
         <Prose>
             <Content />
