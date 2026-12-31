@@ -18,7 +18,7 @@ published: 2026-12-22
 updated: 2026-12-31
 cover: ../../assets/work/subotica/cover-noon.jpg
 coverDark: ../../assets/work/subotica/cover-dusk.jpg
-coverAlt: 'Subotica City Hall in the 3D walk: a red facade with a patterned roof and a tall clock tower, seen across a lawn, with the Blue Fountain on the right.'
+coverAlt: 'Subotica City Hall in the 3D walk: a red facade with a patterned roof and a tall clock tower, seen across a snowy lawn, with the white winter tent of the Blue Fountain on the right.'
 ogImage:
     src: /og/ai-first-3d-city.jpg
     alt: 'Subotica City Hall in the 3D walk at golden hour, with the title "AI-first development: Subotica in 3D, built with coding agents".'
@@ -27,7 +27,7 @@ demo:
     href: https://subotica.pavliukov.com/
     screenshot: ../../assets/work/subotica/start-screen.jpg
     screenshotDark: ../../assets/work/subotica/start-screen-night.jpg
-    alt: 'The start screen of the 3D walk: "A walk around City Hall", a choice of noon, golden hour, dusk or night, and the Start walking button, over City Hall and the square.'
+    alt: 'The start screen of the 3D walk: "A walk around City Hall", a choice of winter or autumn and of noon, golden hour, dusk or night, and the Start walking button, over City Hall and the square.'
 living: true
 latestArticle: subotica-3d-1-3
 links:
@@ -55,7 +55,7 @@ Reading the code would not have saved me: I did not know the libraries. I needed
 
 - **Context in the repository, not in a chat.** The plan with acceptance checks, the architecture and two project skills are files, so a new session continues from written decisions.
 - **A model for each kind of work.** Routine work went to GPT-6.2 Sol in Codex, later to Claude Opus 5.5 and 5.6 in Claude Code. Shapes, textures and the problems Sol got stuck on went to GPT-6.3 Astra.
-- **Evidence instead of imagination.** I took 148 photos on two walks. The agents turned their window rhythm, colors and roof shapes into geometry. Every building height records its origin: the map, a floor count or an estimate.
+- **Evidence instead of imagination.** I took 230 photos on three walks. The agents turned their window rhythm, colors and roof shapes into geometry. Every building height records its origin: the map, a floor count or an estimate.
 - **Checks that do not take the agent's word.** More than 300 automated tests cover the client, including geometry and collisions. A hash of every mesh shows whether a refactor changed the scene. CI tests and deploys each release, then compares the public files with the build.
 - **Acceptance on foot.** I found many mistakes in screenshots and while walking the scene. An agent put the theater's columned entrance in the wrong place, although the map outline was correct. I took more photos on site, and we corrected it over several rounds.
 - **Measure, then fix.** On my stronger laptop full screen dropped to 40–50 FPS, so the agent built a hidden profiler: a fixed automatic walk that records every frame. I ran it and handed over the report. The evening effects drew too many pixels; the fix limits them in motion. That week the same walk went from 43–44 to 59–60 FPS at golden hour and dusk.
@@ -70,7 +70,7 @@ _The Vojnich palace: my photo and the model the agents built from it._
 
 _What the map data gave, and the same buildings after work from photos._
 
-![The theater twice: an early version with flat columns on a plain side wall, and the current one with a white columned entrance at the front and a glass hall behind it.](../../assets/work/subotica/theater-before-after.webp)
+![The theater twice: an early version with flat columns on a plain side wall, and the current one with a tall columned entrance at the front, its name in three languages and a glass hall behind it.](../../assets/work/subotica/theater-before-after.webp)
 
 _The theater: columns on the wrong wall, and the entrance where it really is._
 
@@ -78,16 +78,16 @@ _The theater: columns on the wrong wall, and the entrance where it really is._
 
 The first version was public on the day of the first commit. Three days later the walk had 79 buildings, two working fountains, sound and three times of day. A week after that, version 1.1 had a winter square, night with lit windows and a moon, 16 walkers, two cyclists, and pigeons that scatter when you come close. Version 1.2 added detailed park monuments, bearded atlantes over the library door and a car park with ten cars. [What changed in these two releases](/articles/subotica-3d-1-2/) is a separate article. Version 1.3 brought [snow, New Year lights and a choice of season](/articles/subotica-3d-1-3/). It works on phones too: the left thumb walks with an on-screen joystick, the right one looks around. I keep working on it.
 
-![City Hall at four stages: a plain orange block, first facades and a spire, a detailed tower and roof, and version 1.2 with people on the square.](../../assets/work/subotica/city-hall-stages.webp)
+![City Hall at four stages: a plain orange block, first facades and a spire, a detailed tower and roof, and version 1.3 with snow and people on the square.](../../assets/work/subotica/city-hall-stages.webp)
 
-_City Hall from the first morning to version 1.2, ten days later._
+_City Hall from the first morning to version 1.3, eleven days later._
 
 <div class="strips">
 
-![City Hall at noon under a blue sky with light clouds.](../../assets/work/subotica/cover-noon.jpg 'Noon')
+![Snowy City Hall at noon under a blue sky with light clouds.](../../assets/work/subotica/cover-noon.jpg 'Noon')
 ![The same view at golden hour, with a pink horizon.](../../assets/work/subotica/cover-golden.jpg 'Golden hour')
 ![The same view at dusk under a deep purple sky.](../../assets/work/subotica/cover-dusk.jpg 'Dusk')
-![The same view at night, with a moon and lit street lamps.](../../assets/work/subotica/cover-night.jpg 'Night')
+![The same view at night, with a moon, stars and lit street lamps.](../../assets/work/subotica/cover-night.jpg 'Night')
 
 </div>
 
